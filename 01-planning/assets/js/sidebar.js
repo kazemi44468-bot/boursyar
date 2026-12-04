@@ -3,14 +3,15 @@ var body=document.body;if(!body)return;
 var base='../../../';
 var master='comprehensive-stock-market-plan.html';
 var access='governance-access.html';
+var matrix='integration-matrix.html';
 var nav=[
  {n:'طرح مادر',h:master+'#vision',c:[['نمای کلی و چشم‌انداز',master+'#vision'],['دامنه اکوسیستم',master+'#scope'],['نقشه معماری',master+'#architecture'],['نقشه راه',master+'#roadmap']]},
  {n:'۱۲ حوزه تخصصی',h:master+'#domains',c:[
  ['۰۱ آموزش و توانمندسازی',master+'#domain-01'],['۰۲ دانش و پژوهش',master+'#domain-02'],['۰۳ اطلاعات و داده',master+'#domain-03'],['۰۴ تحلیل و تصمیم‌سازی',master+'#domain-04'],['۰۵ ابزارها و فناوری',master+'#domain-05'],['۰۶ هوش مصنوعی و دستیارها',master+'#domain-06'],['۰۷ سرمایه‌گذاری و دارایی',master+'#domain-07'],['۰۸ معاملات و شبیه‌سازی',master+'#domain-08'],['۰۹ خدمات و پشتیبانی',master+'#domain-09'],['۱۰ رسانه و ارتباطات',master+'#domain-10'],['۱۱ کسب‌وکار و تجاری‌سازی',master+'#domain-11'],['۱۲ حکمرانی و راهبری',master+'#domain-12']]},
- {n:'قابلیت‌های مشترک',h:master+'#horizontal',c:[['قابلیت‌های افقی',master+'#horizontal'],['مالکیت و مرزبندی',master+'#ownership']]},
+ {n:'قابلیت‌های مشترک',h:master+'#horizontal',c:[['قابلیت‌های افقی',master+'#horizontal'],['ماتریس ارتباط و مالکیت',matrix],['مالکیت و مرزبندی',master+'#ownership']] },
  {n:'محصولات و سامانه‌ها',h:master+'#products',c:[['فهرست محصولات',master+'#products'],['طرح محصول بورس‌یار','boursyar-tarh.html'],['معماری بورس‌یار و شبیه‌ساز','boursyar-platform-blueprint.html'],['دستیار هوشمند','boursyar-ai-assistant.html']]},
  {n:'معماری و داده',h:master+'#architecture',c:[['معماری کلان',master+'#architecture'],['نظام داده',master+'#data'],['مدل کسب‌وکار',master+'#business']]},
- {n:'راهبری و دسترسی',h:access,c:[['نقشه منوی یکپارچه',access+'#menu'],['مالکیت حوزه‌ها',access+'#ownership'],['نقش‌های پایه',access+'#roles'],['ماتریس دسترسی',access+'#permissions'],['قواعد امنیتی',access+'#rules'],['گردش‌کار تصویب',access+'#workflow']]},
+ {n:'راهبری و دسترسی',h:access,c:[['نقشه منوی یکپارچه',access+'#menu'],['ماتریس حوزه و محصول',matrix],['مالکیت حوزه‌ها',access+'#ownership'],['نقش‌های پایه',access+'#roles'],['ماتریس دسترسی',access+'#permissions'],['قواعد امنیتی',access+'#rules'],['گردش‌کار تصویب',access+'#workflow']]},
  {n:'اسناد مرجع',h:'stock-market-tarh.html',c:[['مطالعه مرجع پیشین','stock-market-tarh.html'],['فهرست همه اسناد',base+'index.html']]}
 ];
 var aside=document.createElement('aside');aside.className='sp-sidebar menu-expanded';aside.setAttribute('aria-label','منوی یکپارچه طرح جامع بورسی');
