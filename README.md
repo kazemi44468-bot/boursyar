@@ -18,3 +18,11 @@
 - `PROJECT-CONTINUITY.md`: تاریخچه تصمیم‌ها و اقدامات
 
 توسعه جاری فقط در همین مخزن انجام می‌شود.
+
+
+## مراجع یکپارچه طرح جامع بورسی
+- [طرح مادر و سند کامل یکپارچه](01-planning/01-reference-plans/comprehensive-stock-market-plan.html)
+- [ماتریس حوزه‌ها، محصولات و قابلیت‌های مشترک](01-planning/01-reference-plans/integration-matrix.html)
+- [نظام منوبندی، مالکیت و دسترسی](01-planning/01-reference-plans/governance-access.html)
+
+این اسناد مرجع طراحی و راهبری هستند؛ وجود آن‌ها به معنی فعال بودن احراز هویت یا سامانه‌های عملیاتی نیست.
