@@ -12,7 +12,7 @@
 - [معماری سکو و شبیه‌ساز](01-planning/01-reference-plans/boursyar-platform-blueprint.html)
 - [دستیار هوشمند](01-planning/01-reference-plans/boursyar-ai-assistant.html)
 
-## ساختار
+- [نظام منوبندی، مالکیت و دسترسی](01-planning/01-reference-plans/governance-access.html) — ساختار منوی یکپارچه، نقش‌ها و ماتریس مجوزها.\n\n## ساختار
 - `01-planning/`: اسناد مادر، حوزه‌ها، محصولات و تصمیم‌های طراحی
 - `02-development/`: دارایی‌ها و پیاده‌سازی قابلیت‌های تأییدشده
 - `PROJECT-CONTINUITY.md`: تاریخچه تصمیم‌ها و اقدامات
