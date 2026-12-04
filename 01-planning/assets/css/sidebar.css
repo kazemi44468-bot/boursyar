@@ -1,4 +1,4 @@
-@font-face{font-family:TarhhaBody;src:url('../../../02-development/assets/fonts/Vazirmatn-Regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}@font-face{font-family:TarhhaBody;src:url('../../../02-development/assets/fonts/Vazirmatn-Medium.woff2') format('woff2');font-weight:500;font-style:normal;font-display:swap}@font-face{font-family:TarhhaBody;src:url('../../../02-development/assets/fonts/Vazirmatn-SemiBold.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}@font-face{font-family:TarhhaBody;src:url('../../../02-development/assets/fonts/Vazirmatn-Bold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}:root{--sp-ink:#1d2928;--sp-muted:#7b8582;--sp-accent:#176b67;--sp-gold:#b38a4b;--sp-paper:rgba(255,253,249,.97);--sp-line:rgba(29,41,40,.1);--sp-soft:#edf3ef;--sp-rail:50px;--sp-open:198px;--sp-shadow:0 18px 48px rgba(27,38,34,.13)}
+@font-face{font-family:TarhhaBody;src:url('../../../02-development/assets/fonts/Vazirmatn-Regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}@font-face{font-family:TarhhaBody;src:url('../../../02-development/assets/fonts/Vazirmatn-Medium.woff2') format('woff2');font-weight:500;font-style:normal;font-display:swap}@font-face{font-family:TarhhaBody;src:url('../../../02-development/assets/fonts/Vazirmatn-SemiBold.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}@font-face{font-family:TarhhaBody;src:url('../../../02-development/assets/fonts/Vazirmatn-Bold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}:root{--sp-ink:#1d2928;--sp-muted:#7b8582;--sp-accent:#176b67;--sp-gold:#b38a4b;--sp-paper:rgba(255,253,249,.97);--sp-line:rgba(29,41,40,.1);--sp-soft:#edf3ef;--sp-rail:50px;--sp-open:244px;--sp-shadow:0 18px 48px rgba(27,38,34,.13)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f7f4ee;color:var(--sp-ink);font-family:TarhhaBody;overflow-x:hidden}.sp-sidebar,.sp-sidebar *{font-family:TarhhaBody}
 .sp-sidebar{position:fixed;z-index:2147483000;right:14px;top:50%;transform:translateY(-50%);width:var(--sp-rail);height:auto;max-height:calc(100vh - 36px);min-height:300px;overflow:visible;background:var(--sp-paper);border:1px solid var(--sp-line);border-radius:24px;box-shadow:var(--sp-shadow);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);display:flex;flex-direction:column;align-items:center;padding:8px 0;transition:width .28s ease,padding .28s ease}
 .sp-sidebar.menu-expanded{width:var(--sp-open);padding:9px 8px}.sp-toggle{border:0;background:transparent;width:36px;height:36px;border-radius:50%;cursor:pointer;display:grid;place-content:center;gap:4px;padding:0;flex:0 0 36px}.sp-toggle span{width:16px;height:1.5px;background:var(--sp-ink);display:block;transition:.25s ease}.sp-sidebar.menu-expanded .sp-toggle span:nth-child(1){transform:translateY(5px) rotate(45deg)}.sp-sidebar.menu-expanded .sp-toggle span:nth-child(2){opacity:0}.sp-sidebar.menu-expanded .sp-toggle span:nth-child(3){transform:translateY(-5px) rotate(-45deg)}
@@ -93,3 +93,15 @@
 
 /* قاعده سراسری پروژه: متن لینک‌ها در هیچ صفحه‌ای زیرخط نداشته باشد. */
 a,a:hover,a:focus,a:active,a:visited{text-decoration:none!important}
+
+/* Unified ecosystem navigation */
+.sp-item-wrap{gap:2px}.sp-item-wrap>.sp-item{min-width:0}
+.sp-expand{width:25px;height:30px;flex:0 0 25px;border:0;border-radius:8px;background:transparent;color:var(--sp-muted);cursor:pointer;font:inherit;line-height:1}
+.sp-expand:hover{background:var(--sp-soft);color:var(--sp-accent)}
+.sp-group:has(>.sp-item-wrap .sp-expand)>.sp-sub{border-right:1px solid rgba(23,107,103,.13);margin-right:12px}
+.sp-sidebar.menu-expanded .sp-sub.is-open{max-height:68vh}
+.sp-sidebar.menu-expanded .sp-subitem{width:calc(100% - 8px);margin-right:8px;margin-left:0;height:auto;min-height:31px;padding:5px 10px 5px 5px;white-space:normal}
+.sp-sidebar.menu-expanded .sp-subitem .sp-label{white-space:normal;font-size:11px}
+.sp-sidebar.menu-expanded .sp-item.active,.sp-sidebar.menu-expanded .sp-subitem.active{background:#eaf3ee;color:var(--sp-accent)}
+.sp-sidebar.menu-expanded .sp-expand{margin-right:auto}
+@media(max-width:850px){.sp-sidebar .sp-expand{margin-right:auto}.sp-sidebar .sp-group>.sp-sub{margin-right:14px}}
