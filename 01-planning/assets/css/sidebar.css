@@ -105,3 +105,13 @@ a,a:hover,a:focus,a:active,a:visited{text-decoration:none!important}
 .sp-sidebar.menu-expanded .sp-item.active,.sp-sidebar.menu-expanded .sp-subitem.active{background:#eaf3ee;color:var(--sp-accent)}
 .sp-sidebar.menu-expanded .sp-expand{margin-right:auto}
 @media(max-width:850px){.sp-sidebar .sp-expand{margin-right:auto}.sp-sidebar .sp-group>.sp-sub{margin-right:14px}}
+
+/* Mobile navigation launcher and backdrop */
+.sp-mobile-btn{display:none}
+.sp-overlay{display:none}
+@media(max-width:850px){
+.sp-mobile-btn{display:block;position:fixed;z-index:2147482999;right:14px;top:14px;padding:8px 14px;border:1px solid rgba(23,107,103,.18);border-radius:12px;background:rgba(255,253,249,.97);color:#176b67;font:600 12px TarhhaBody,sans-serif;box-shadow:0 6px 20px rgba(29,41,40,.12);cursor:pointer}
+.sp-overlay{display:block;position:fixed;inset:0;z-index:2147482997;border:0;background:rgba(25,39,35,.28);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s ease,visibility .2s ease}
+.sp-overlay.is-visible{opacity:1;visibility:visible;pointer-events:auto}
+.sp-sidebar.is-open{z-index:2147482998}
+}
