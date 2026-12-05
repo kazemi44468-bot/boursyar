@@ -3,7 +3,9 @@ declare(strict_types=1);
 require __DIR__.'/../_inc/bootstrap.php';
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store, max-age=0');
-function out(int $status,array $body): never { http_response_code($status); echo json_encode($body,JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES); exit; }\nif (empty($_SESSION['user_id'])) out(401,['ok'=>false,'error'=>'برای دریافت داده بازار ابتدا وارد سامانه شوید.']);\n$last=(float)($_SESSION['market_last_request']??0); if(microtime(true)-$last<0.35) out(429,['ok'=>false,'error'=>'درخواست‌ها با فاصله کوتاه ارسال شده‌اند؛ کمی صبر کنید.']); $_SESSION['market_last_request']=microtime(true);
+function out(int $status,array $body): never { http_response_code($status); echo json_encode($body,JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES); exit; }
+if (empty($_SESSION['user_id'])) out(401,['ok'=>false,'error'=>'برای دریافت داده بازار ابتدا وارد سامانه شوید.']);
+$last=(float)($_SESSION['market_last_request']??0); if(microtime(true)-$last<0.35) out(429,['ok'=>false,'error'=>'درخواست‌ها با فاصله کوتاه ارسال شده‌اند؛ کمی صبر کنید.']); $_SESSION['market_last_request']=microtime(true);
 $action=(string)($_GET['action']??'');
 $base='https://cdn.tsetmc.com/api';
 $timeout=12;
