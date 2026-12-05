@@ -53,7 +53,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$done) {
             foreach ($statements as $statement) $pdo->exec($statement);
 
             $adminPassword = bin2hex(random_bytes(12));
-            $stmt = $pdo->prepare("INSERT INTO users(username,password_hash,role,is_active,must_change_password) VALUES(?,?,'admin',1,1)");
+            $stmt = $pdo->prepare("INSERT INTO users(username,password_hash,role,is_active,must_change_password) VALUES(?,?,'admin',1,1) ON DUPLICATE KEY UPDATE password_hash=VALUES(password_hash),role='admin',is_active=1,must_change_password=1");
             $stmt->execute(['admingomnam', password_hash($adminPassword, PASSWORD_DEFAULT)]);
 
             $config = [
