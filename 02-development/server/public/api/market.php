@@ -31,7 +31,22 @@ try {
     if($action==='quote') {
         $code=(string)($_GET['ins_code']??''); if(!preg_match('/^[0-9]{8,22}$/',$code))out(422,['ok'=>false,'error'=>'کد یکتای ابزار معتبر نیست.']);
         $data=source_get($base.'/ClosingPrice/GetClosingPriceInfo/'.$code,$timeout);
-        out(200,['ok'=>true,'source'=>'TSETMC','source_url'=>$base.'/ClosingPrice/GetClosingPriceInfo/'.$code,'fetched_at'=>gmdate('c'),'unit'=>'IRR','data'=>$data]);
+        $record=$data['closingPriceInfo']??$data['closingpriceinfo']??$data;
+        if (is_array($record) && array_is_list($record) && isset($record[0]) && is_array($record[0])) $record=$record[0];
+        $num=static function(array $row,array $keys): ?string { foreach($keys as $key){if(isset($row[$key])&&is_numeric($row[$key]))return (string)$row[$key];}return null; };
+        $symbol=mb_substr(trim((string)($_GET['symbol']??'')),0,40);
+        $lastPrice=$num($record,['pDrCotVal','lastPrice','pl']);
+        $closePrice=$num($record,['pClosing','closingPrice','pc']);
+        $previous=$num($record,['priceYesterday','py']);
+        $volume=$num($record,['qTotTran5J','tradeVolume','volume']);
+        $value=$num($record,['qTotCap','tradeValue','value']);
+        $count=$num($record,['zTotTran','tradeCount','count']);
+        $stmt=by_db()->prepare('INSERT INTO market_observations (source_name,source_instrument_code,symbol,last_price,closing_price,previous_close,trade_volume,trade_value,trade_count,source_date,source_time,quality_code,raw_payload) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)');
+        $stmt->execute(['TSETMC',$code,$symbol?:null,$lastPrice,$closePrice,$previous,$volume,$value,$count,(string)($record['dEven']??$record['sourceDate']??''),(string)($record['hEven']??$record['sourceTime']??''),'unverified',json_encode($data,JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES)]);
+        $observationId=(int)by_db()->lastInsertId();
+        $run=by_db()->prepare("INSERT INTO market_collection_runs (source_name,action_code,status,records_received,started_at,finished_at) VALUES ('TSETMC','quote','success',1,UTC_TIMESTAMP(),UTC_TIMESTAMP())");
+        $run->execute();
+        out(200,['ok'=>true,'source'=>'TSETMC','source_url'=>$base.'/ClosingPrice/GetClosingPriceInfo/'.$code,'fetched_at'=>gmdate('c'),'unit'=>'IRR','observation_id'=>$observationId,'normalized'=>['symbol'=>$symbol,'last_price'=>$lastPrice,'closing_price'=>$closePrice,'previous_close'=>$previous,'volume'=>$volume,'value'=>$value,'trade_count'=>$count],'data'=>$data]);
     }
     out(404,['ok'=>false,'error'=>'درخواست شناخته نشد.','supported_actions'=>['health','search','quote']]);
 } catch(Throwable $e) {
