@@ -1,0 +1,13 @@
+<?php
+declare(strict_types=1); require __DIR__.'/_inc/bootstrap.php';
+if(empty($_SESSION['user_id'])){header('Location: login.php');exit;}
+$error='';$ok=false;
+if($_SERVER['REQUEST_METHOD']==='POST'){
+ by_require_csrf();$old=(string)($_POST['old_password']??'');$new=(string)($_POST['new_password']??'');$confirm=(string)($_POST['confirm_password']??'');
+ $s=by_db()->prepare('SELECT password_hash FROM users WHERE id=?');$s->execute([$_SESSION['user_id']]);$row=$s->fetch();
+ if(!$row||!password_verify($old,$row['password_hash']))$error='رمز فعلی صحیح نیست.';
+ elseif(strlen($new)<12||$new!==$confirm)$error='رمز جدید باید حداقل ۱۲ نویسه باشد و تکرار آن یکسان باشد.';
+ elseif($new===$old)$error='رمز جدید باید با رمز فعلی متفاوت باشد.';
+ else{$u=by_db()->prepare('UPDATE users SET password_hash=?,must_change_password=0 WHERE id=?');$u->execute([password_hash($new,PASSWORD_DEFAULT),$_SESSION['user_id']]);$_SESSION['must_change_password']=false;by_audit('password_changed');$ok=true;}
+}
+?><!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>تغییر رمز | بورس‌یار</title><style>@font-face{font-family:V;src:url('assets/fonts/Vazirmatn-Regular.woff2')}*{box-sizing:border-box}body{margin:0;background:#f3f7f4;color:#34443f;font-family:V,Tahoma,sans-serif}.box{max-width:440px;margin:9vh auto;background:white;border:1px solid #dfe9e3;border-radius:15px;padding:24px}h1{font-size:20px;color:#36766a}p,label{font-size:12px;color:#687b73}label{display:block;margin:12px 0 5px}input{width:100%;padding:10px;border:1px solid #d6e2db;border-radius:8px;font:inherit}button{margin-top:16px;padding:10px 20px;background:#397b6e;color:white;border:0;border-radius:8px;font:inherit}.msg{font-size:12px;color:#a34835}.ok{color:#347153}</style></head><body><form class="box" method="post"><h1>تغییر رمز عبور</h1><p>برای ادامه کار، رمز اولیه را تغییر دهید. رمز جدید حداقل ۱۲ نویسه باشد.</p><?php if($error):?><p class="msg"><?=htmlspecialchars($error,ENT_QUOTES,'UTF-8')?></p><?php endif;?><?php if($ok):?><p class="ok">رمز با موفقیت تغییر کرد. <a href="<?=($_SESSION['role']??'')==='admin'?'admin/index.php':'index.php'?>">ورود به میزکار</a></p><?php else:?><input type="hidden" name="csrf" value="<?=htmlspecialchars(by_csrf_token(),ENT_QUOTES,'UTF-8')?>"><label>رمز فعلی</label><input type="password" name="old_password" required autocomplete="current-password"><label>رمز جدید</label><input type="password" name="new_password" required minlength="12" autocomplete="new-password"><label>تکرار رمز جدید</label><input type="password" name="confirm_password" required minlength="12" autocomplete="new-password"><button>ذخیره رمز جدید</button><?php endif;?></form></body></html>
