@@ -58,6 +58,7 @@ function by_require_admin(): void {
     if (empty($_SESSION['user_id']) || ($_SESSION['role'] ?? '') !== 'admin') {
         header('Location: ../login.php'); exit;
     }
+    if (!empty($_SESSION['must_change_password'])) { header('Location: ../change-password.php'); exit; }
 }
 function by_audit(string $event, array $details = []): void {
     try {
