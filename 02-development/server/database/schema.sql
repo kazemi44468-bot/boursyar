@@ -123,3 +123,39 @@ CREATE TABLE IF NOT EXISTS backup_records (
  PRIMARY KEY (id), KEY ix_backups_created (created_at),
  CONSTRAINT fk_backups_user FOREIGN KEY (created_by) REFERENCES users(id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+
+CREATE TABLE IF NOT EXISTS market_observations (
+ id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+ source_name VARCHAR(80) NOT NULL,
+ source_instrument_code VARCHAR(32) NOT NULL,
+ symbol VARCHAR(40) NULL,
+ last_price DECIMAL(24,6) NULL,
+ closing_price DECIMAL(24,6) NULL,
+ previous_close DECIMAL(24,6) NULL,
+ trade_volume DECIMAL(28,4) NULL,
+ trade_value DECIMAL(28,2) NULL,
+ trade_count BIGINT UNSIGNED NULL,
+ source_date VARCHAR(16) NULL,
+ source_time VARCHAR(16) NULL,
+ received_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ quality_code VARCHAR(40) NOT NULL DEFAULT 'unverified',
+ raw_payload JSON NOT NULL,
+ PRIMARY KEY (id),
+ KEY ix_market_obs_code_time (source_instrument_code,received_at),
+ KEY ix_market_obs_symbol_time (symbol,received_at),
+ KEY ix_market_obs_received (received_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS market_collection_runs (
+ id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+ source_name VARCHAR(80) NOT NULL,
+ action_code VARCHAR(40) NOT NULL,
+ status ENUM('success','partial','failed') NOT NULL,
+ records_received INT UNSIGNED NOT NULL DEFAULT 0,
+ error_message VARCHAR(500) NULL,
+ started_at DATETIME NOT NULL,
+ finished_at DATETIME NULL,
+ PRIMARY KEY (id),
+ KEY ix_market_runs_source_time (source_name,started_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
