@@ -9,10 +9,10 @@ if ($_SERVER['REQUEST_METHOD']==='POST') {
     $stmt->execute([$username]); $u=$stmt->fetch();
     if ($u && (int)$u['is_active']===1 && password_verify($password,$u['password_hash'])) {
         session_regenerate_id(true);
-        $_SESSION['user_id']=(int)$u['id']; $_SESSION['username']=$u['username']; $_SESSION['role']=$u['role'];
+        $_SESSION['user_id']=(int)$u['id']; $_SESSION['username']=$u['username']; $_SESSION['role']=$u['role']; $_SESSION['must_change_password']=(int)$u['must_change_password']===1;
         by_db()->prepare('UPDATE users SET last_login_at=UTC_TIMESTAMP() WHERE id=?')->execute([$u['id']]);
         by_audit('login');
-        header('Location: '.($u['role']==='admin'?'admin/index.php':'index.php')); exit;
+        header('Location: '.(!empty($_SESSION['must_change_password'])?'change-password.php':($u['role']==='admin'?'admin/index.php':'index.php'))); exit;
     }
     $error='نام کاربری یا رمز عبور صحیح نیست.';
 }
