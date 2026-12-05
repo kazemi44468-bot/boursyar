@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4f7f5">
+<title>بورس‌یار | میزکار هوشمند بورسی</title>
+<link rel="stylesheet" href="assets/css/app.css">
+<link rel="stylesheet" href="../../01-planning/assets/css/sidebar.css">
+<link rel="stylesheet" href="../../01-planning/assets/css/page-nav.css">
+</head>
+<body data-sidebar-page="boursyar-app">
+<main class="app-shell">
+<header class="app-header">
+  <div><div class="eyebrow">محصول عملیاتی بورس‌یار</div><h1>میزکار هوشمند بورسی</h1><p>پایش بازار، ثبت تحلیل و آزمون تصمیم‌ها در محیط آزمایشی</p></div>
+  <div class="header-actions"><span class="local-state"><i></i> ذخیره‌سازی محلی فعال</span><button class="btn btn-quiet" id="exportBtn" type="button">خروجی پشتیبان</button><label class="btn btn-quiet file-label">بازیابی اطلاعات<input id="importFile" type="file" accept="application/json"></label></div>
+</header>
+<nav class="app-tabs" aria-label="بخش‌های میزکار">
+<button class="tab active" data-view="overview">نمای کلی</button>
+<button class="tab" data-view="simulator">شبیه‌ساز معاملات</button>
+<button class="tab" data-view="signals">تصمیم‌ها و پیشنهادها</button>
+<button class="tab" data-view="journal">دفتر معاملات</button>
+<button class="tab" data-view="market">داده و نمادها</button>
+</nav>
+<section class="view active" id="view-overview">
+  <div class="welcome-row"><div><h2>وضعیت حساب آزمایشی</h2><p>تمام ارقام این بخش از معاملات ثبت‌شده شما محاسبه می‌شوند.</p></div><button class="btn btn-primary" data-goto="simulator">ثبت معامله آزمایشی</button></div>
+  <div class="metric-grid">
+    <article class="metric"><span>ارزش کل حساب</span><strong id="metricEquity">—</strong><small>وجه نقد + ارزش دارایی‌ها</small></article>
+    <article class="metric"><span>وجه نقد آزاد</span><strong id="metricCash">—</strong><small>پس از کسر خریدها و هزینه‌ها</small></article>
+    <article class="metric"><span>سود و زیان تحقق‌یافته</span><strong id="metricRealized">—</strong><small>بر مبنای معاملات بسته‌شده</small></article>
+    <article class="metric"><span>ارزش دارایی‌ها</span><strong id="metricAssets">—</strong><small>با آخرین قیمت ثبت‌شده</small></article>
+  </div>
+  <div class="content-grid">
+    <article class="panel"><div class="panel-head"><h3>ترکیب دارایی آزمایشی</h3><span class="muted" id="holdingCount">۰ نماد</span></div><div id="holdingsPreview" class="empty-state">هنوز دارایی آزمایشی ثبت نشده است.</div></article>
+    <article class="panel"><div class="panel-head"><h3>آخرین تصمیم‌های ثبت‌شده</h3><button class="text-btn" data-goto="signals">مشاهده همه</button></div><div id="signalsPreview" class="empty-state">هنوز پیشنهادی ثبت نشده است.</div></article>
+  </div>
+  <article class="panel"><div class="panel-head"><h3>آخرین معاملات</h3><button class="text-btn" data-goto="journal">دفتر معاملات</button></div><div id="recentTrades" class="empty-state">هنوز معامله‌ای انجام نشده است.</div></article>
+  <p class="notice">این نسخه به منبع زنده بازار متصل نیست. قیمت‌ها باید توسط کاربر و با ذکر زمان و منبع ثبت شوند؛ تا زمان اتصال منبع معتبر، هیچ قیمت یا سیگنال ساختگی نمایش داده نمی‌شود.</p>
+</section>
+<section class="view" id="view-simulator">
+  <div class="view-title"><div><h2>شبیه‌ساز معاملات</h2><p>خریدوفروش با پول مجازی؛ بدون ارسال سفارش به بازار واقعی</p></div><span class="status-chip">محیط آزمایشی</span></div>
+  <div class="sim-grid">
+    <article class="panel">
+      <h3>ثبت سفارش آزمایشی</h3>
+      <form id="tradeForm" class="form-grid">
+        <label>نماد<input id="tradeSymbol" required maxlength="20" placeholder="مثلاً فولاد"></label>
+        <label>نوع معامله<select id="tradeSide"><option value="buy">خرید</option><option value="sell">فروش</option></select></label>
+        <label>تعداد<input id="tradeQty" type="number" min="1" step="1" required placeholder="تعداد سهم"></label>
+        <label>قیمت هر واحد (ریال)<input id="tradePrice" type="number" min="1" step="1" required placeholder="قیمت ثبت‌شده بازار"></label>
+        <label>کارمزد و هزینه (درصد)<input id="tradeFee" type="number" min="0" max="10" step="0.01" value="0.واحد"></label>
+        <label>تاریخ و ساعت ثبت<input id="tradeTime" type="datetime-local" required></label>
+        <label class="full">اتصال به تصمیم سامانه (اختیاری)<select id="tradeSignal"><option value="">بدون اتصال به تصمیم</option></select></label>
+        <label class="full">یادداشت معامله<textarea id="tradeNote" rows="2" placeholder="دلیل ورود یا خروج، شرط اجرا و توضیحات"></textarea></label>
+        <button class="btn btn-primary full" type="submit">ثبت و اجرای معامله آزمایشی</button>
+      </form>
+    </article>
+    <article class="panel">
+      <div class="panel-head"><h3>حساب مجازی</h3><button class="text-btn" id="resetAccount">بازنشانی حساب</button></div>
+      <div class="account-balance"><span>وجه نقد آزاد</span><strong id="simCash">—</strong></div>
+      <div class="account-balance"><span>ارزش دارایی‌ها</span><strong id="simAssets">—</strong></div>
+      <div class="account-balance"><span>ارزش کل حساب</span><strong id="simEquity">—</strong></div>
+      <div class="account-balance"><span>سود و زیان تحقق‌یافته</span><strong id="simRealized">—</strong></div>
+      <div class="subtle-box"><strong>قواعد نسخه فعلی</strong><p>معامله با قیمت و زمان واردشده توسط شما ثبت می‌شود. در این نسخه هنوز صف، اولویت قیمت/زمان، معاملات جزئی و تطبیق با دفتر سفارش واقعی پیاده نشده‌اند؛ بنابراین نتیجه، اجرای فرضی است و نه شبیه‌سازی کامل سازوکار بورس.</p></div>
+    </article>
+  </div>
+  <article class="panel"><div class="panel-head"><h3>دارایی‌های حساب آزمایشی</h3><span class="muted">قیمت مبنا از بخش داده و نمادها</span></div><div id="simHoldings" class="table-wrap"></div></article>
+</section>
+<section class="view" id="view-signals">
+  <div class="view-title"><div><h2>تصمیم‌ها و پیشنهادهای سامانه</h2><p>هر تحلیل را با زمان، قیمت مرجع، افق و شرط ابطال ثبت کنید تا بعداً قابل ارزیابی باشد.</p></div></div>
+  <article class="panel">
+    <h3>ثبت تصمیم تحلیلی</h3>
+    <form id="signalForm" class="form-grid">
+      <label>نماد<input id="signalSymbol" required maxlength="20" placeholder="نماد"></label>
+      <label>جهت تصمیم<select id="signalAction"><option value="buy">خرید</option><option value="hold">نگهداری</option><option value="reduce">کاهش</option><option value="sell">فروش</option><option value="watch">صرفاً زیرنظر</option></select></label>
+      <label>قیمت مرجع (ریال)<input id="signalPrice" type="number" min="1" required></label>
+      <label>افق ارزیابی<select id="signalHorizon"><option value="1">۱ روز</option><option value="5">۵ روز</option><option value="10">۱۰ روز</option><option value="20">۲۰ روز</option><option value="custom">سفارشی / بدون سررسید</option></select></label>
+      <label>هدف قیمتی (اختیاری)<input id="signalTarget" type="number" min="1"></label>
+      <label>حد ابطال / زیان (اختیاری)<input id="signalStop" type="number" min="1"></label>
+      <label>تاریخ و ساعت تصمیم<input id="signalTime" type="datetime-local" required></label>
+      <label>درجه اطمینان مدل (۰ تا ۱۰۰)<input id="signalConfidence" type="number" min="0" max="100" placeholder="در صورت محاسبه معتبر"></label>
+      <label class="full">دلایل و شواهد<textarea id="signalReason" rows="3" placeholder="مبنای بنیادی، تکنیکال، رویداد و منابع داده"></textarea></label>
+      <button class="btn btn-primary full" type="submit">ثبت تصمیم برای ارزیابی</button>
+    </form>
+  </article>
+  <article class="panel"><div class="panel-head"><h3>سوابق تصمیم‌ها</h3><span class="muted">قابل اتصال به سفارش آزمایشی</span></div><div id="signalsTable" class="table-wrap"></div></article>
+</section>
+<section class="view" id="view-journal">
+  <div class="view-title"><div><h2>دفتر معاملات و ارزیابی</h2><p>تاریخچه سفارش‌ها و محاسبه نتیجه معاملات آزمایشی</p></div></div>
+  <article class="panel"><div class="panel-head"><h3>تاریخچه معاملات</h3><span class="muted" id="tradeCount">۰ معامله</span></div><div id="tradesTable" class="table-wrap"></div></article>
+  <article class="panel"><div class="panel-head"><h3>ارزیابی تصمیم‌ها</h3><button class="btn btn-quiet" id="refreshEvaluation">به‌روزرسانی ارزیابی</button></div><div id="evaluationTable" class="table-wrap"></div><p class="muted small">ارزیابی خودکار تنها زمانی انجام می‌شود که قیمت جدید و زمان‌دار برای نماد ثبت شده باشد. نتیجه هر تصمیم بر اساس قیمت مرجع و قیمت ارزیابی محاسبه می‌شود.</p></article>
+</section>
+<section class="view" id="view-market">
+  <div class="view-title"><div><h2>داده و نمادها</h2><p>ثبت دستی قیمت معتبر همراه با منبع و زمان دریافت</p></div></div>
+  <article class="panel">
+    <h3>ثبت یا به‌روزرسانی قیمت مرجع</h3>
+    <form id="quoteForm" class="form-grid">
+      <label>نماد<input id="quoteSymbol" required maxlength="20" placeholder="نماد"></label>
+      <label>قیمت (ریال)<input id="quotePrice" type="number" min="1" required></label>
+      <label>تاریخ و ساعت داده<input id="quoteTime" type="datetime-local" required></label>
+      <label>منبع داده<input id="quoteSource" required placeholder="نام منبع یا نشانی"></label>
+      <label class="full">توضیح کیفیت / تأخیر داده<input id="quoteQuality" placeholder="مثلاً تأخیردار، پایانی، لحظه‌ای"></label>
+      <button class="btn btn-primary full" type="submit">ثبت قیمت</button>
+    </form>
+  </article>
+  <article class="panel"><div class="panel-head"><h3>آخرین قیمت‌های ثبت‌شده</h3><span class="muted">بدون اتصال زنده</span></div><div id="quotesTable" class="table-wrap"></div></article>
+</section>
+<footer class="app-footer">بورس‌یار · نسخه اجرایی اولیه · معاملات مجازی و داده‌های ثبت‌شده محلی</footer>
+</main>
+<script src="../../01-planning/assets/js/sidebar.js?v=20261205-05"></script>
+<script src="../../01-planning/assets/js/page-nav.js?v=20261205-05"></script>
+<script src="assets/js/app.js"></script>
+</body></html>
