@@ -33,6 +33,7 @@
 - `public/_inc/bootstrap.php`: نشست، PDO، CSRF و توابع مشترک
 - `public/_inc/schema.sql`: ساختار کامل پایگاه داده
 - `database/schema.sql`: نسخه مرجع همگام schema
+- `database/migrations/001_workspace_modules.sql`: افزودن جداول عملیاتی به دیتابیسی که پیش‌تر با schema قدیمی نصب شده است
 
 ## ماژول‌های عملیاتی فعلی
 - ورود و نشست کاربری با کنترل دسترسی و تغییر اجباری رمز اولیه
