@@ -37,6 +37,38 @@
 @media(max-width:1050px){.overview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dash-bottom{grid-template-columns:repeat(2,minmax(0,1fr))}.dash-bottom .panel:last-child{grid-column:1/-1}}
 @media(max-width:760px){.dash-grid,.dash-bottom{grid-template-columns:1fr}.dash-bottom .panel:last-child{grid-column:auto}.market-strip{flex-wrap:wrap;gap:10px}.market-strip>div{order:3;flex-basis:100%;border:0;border-top:1px solid var(--line);padding:9px 0 0}.dash-head h1{font-size:19px}}
 @media(max-width:460px){.overview-grid{gap:7px}.overview-grid article{padding:11px}.overview-grid article b{font-size:18px}.dash-date{font-size:9px}.chart-foot{gap:8px}.chart-foot span{max-width:60%}}
+
+/* ابزارهای نمایش: تم روشن/تیره و بازگشت به بالا */
+.theme-toggle{border:1px solid var(--line);background:var(--white);color:var(--ink);border-radius:8px;padding:6px 10px;font-size:10px}
+.back-to-top{position:fixed;left:22px;bottom:22px;width:42px;height:42px;border:1px solid var(--line);border-radius:12px;background:var(--white);color:var(--green);box-shadow:0 5px 20px rgba(0,0,0,.14);font-size:20px;display:grid;place-items:center;opacity:0;visibility:hidden;transform:translateY(8px);transition:.2s;z-index:20}
+.back-to-top.visible{opacity:1;visibility:visible;transform:none}
+body[data-theme="dark"]{background:#0d1117;color:#e6edf3}
+body[data-theme="dark"] .sidebar,body[data-theme="dark"] .topbar,body[data-theme="dark"] .panel,body[data-theme="dark"] .stat,body[data-theme="dark"] .overview-grid article,body[data-theme="dark"] .lesson,body[data-theme="dark"] .dash-date{background:#161b22;color:#e6edf3;border-color:#2a3441}
+body[data-theme="dark"] .brand-mark,body[data-theme="dark"] .avatar{background:#243a3b;color:#7ddccd}
+body[data-theme="dark"] .nav button{color:#a7b3bd}
+body[data-theme="dark"] .nav button:hover,body[data-theme="dark"] .nav button.active{background:#20302f;color:#5ee1ce}
+body[data-theme="dark"] .nav-caption,body[data-theme="dark"] .muted,body[data-theme="dark"] .page-head p,body[data-theme="dark"] .stat-label,body[data-theme="dark"] .stat-note,body[data-theme="dark"] .dash-head p,body[data-theme="dark"] .overview-grid article span,body[data-theme="dark"] .overview-grid article small{color:#91a0ad}
+body[data-theme="dark"] .side-bottom,body[data-theme="dark"] .welcome,body[data-theme="dark"] .market-strip,body[data-theme="dark"] .dash-shortcuts{background:#1c2430;border-color:#2a3441;color:#c5d0da}
+body[data-theme="dark"] .welcome h1,body[data-theme="dark"] .overview-grid article b,body[data-theme="dark"] .stat-value{color:#73d8c6}
+body[data-theme="dark"] .btn,body[data-theme="dark"] .search,body[data-theme="dark"] .field input,body[data-theme="dark"] .field select,body[data-theme="dark"] .field textarea,body[data-theme="dark"] .dash-shortcuts button,body[data-theme="dark"] .theme-toggle,body[data-theme="dark"] .back-to-top{background:#202a35;color:#dce5ec;border-color:#354353}
+body[data-theme="dark"] .btn.primary{background:#203b38;color:#8ce5d6;border-color:#315650}
+body[data-theme="dark"] .btn.danger{background:#382725;color:#f0a49a;border-color:#583a36}
+body[data-theme="dark"] th{background:#1c2430;color:#9eacb8}
+body[data-theme="dark"] td{color:#d0d9e1;border-color:#2a3441}
+body[data-theme="dark"] .list-row{border-color:#2a3441}
+body[data-theme="dark"] .empty{color:#9eacb8;border-color:#354353}
+body[data-theme="dark"] .badge{background:#263a36;color:#8fe0ce}
+body[data-theme="dark"] .badge.gold{background:#3a3427;color:#e2c58a}
+body[data-theme="dark"] .badge.red{background:#3b2929;color:#f0a49a}
+body[data-theme="dark"] .bar-track,body[data-theme="dark"] .allocation-track{background:#2a3441}
+body[data-theme="dark"] .market-strip>div{border-color:#354353}
+body[data-theme="dark"] .market-strip strong{color:#e0c58d}
+body[data-theme="dark"] .market-strip small,body[data-theme="dark"] .chart-foot{color:#9eacb8}
+body[data-theme="dark"] .dash-chart svg path{stroke:#354353}
+body[data-theme="dark"] .dash-chart svg text{fill:#9eacb8}
+body[data-theme="dark"] .toast{background:#21483e;color:#e6fff7}
+body[data-theme="dark"] .mobile-menu{background:#202a35;color:#dce5ec;border-color:#354353}
+
 </style>
 </head>
 <body>
@@ -69,7 +101,7 @@
  <div class="side-bottom"><b>فضای محلی بورس‌یار</b>اطلاعات این نسخه در همین مرورگر نگهداری می‌شود و به سرور یا پایگاه داده‌ای ارسال نمی‌شود.</div>
 </aside>
 <main class="main">
- <header class="topbar"><div style="display:flex;align-items:center;gap:10px"><button class="mobile-menu" id="menuToggle" aria-label="بازکردن منو">☰</button><div><div class="top-title" id="topTitle">میزکار بورس‌یار</div><div class="top-sub">محیط شخصی مدیریت و تحلیل سرمایه</div></div></div><div class="top-actions"><span class="local-tag">نسخه محلی · بدون نیاز به نصب</span><div class="avatar">ب</div></div></header>
+ <header class="topbar"><div style="display:flex;align-items:center;gap:10px"><button class="mobile-menu" id="menuToggle" aria-label="بازکردن منو">☰</button><div><div class="top-title" id="topTitle">میزکار بورس‌یار</div><div class="top-sub">محیط شخصی مدیریت و تحلیل سرمایه</div></div></div><div class="top-actions"><button class="theme-toggle" id="themeToggle" type="button" aria-label="تغییر پوسته">حالت تیره</button><span class="local-tag">نسخه محلی · بدون نیاز به نصب</span><div class="avatar">ب</div></div></header>
  <div class="content">
   <section class="page active" id="page-home">
    <div class="dash-head"><div><div class="eyebrow">داشبورد مدیریتی سرمایه‌گذاری</div><h1>میزکار بورس‌یار</h1><p>نمای یکپارچه وضعیت بازار، سرمایه و فعالیت‌های معاملاتی</p></div><span class="dash-date" id="dashDate">امروز</span></div>
@@ -179,6 +211,7 @@
 </main>
 </div>
 <div class="toast" id="toast"></div>
+<button class="back-to-top" id="backToTop" type="button" aria-label="بازگشت به بالای صفحه" title="بازگشت به بالا">↑</button>
 <script>
 (()=>{'use strict';
 const KEY='boursyar.workspace.v1';
@@ -233,6 +266,19 @@ function download(){const blob=new Blob([JSON.stringify({app:'boursyar',version:
 document.getElementById('backupBtn').addEventListener('click',download);document.getElementById('exportBtn').addEventListener('click',download);
 document.getElementById('restoreFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const x=JSON.parse(await f.text()),d=x.data;if(!d||!Array.isArray(d.watch)||!Array.isArray(d.analysis)||!Array.isArray(d.accounts)||!Array.isArray(d.trades)||!Array.isArray(d.portfolio)||!Array.isArray(d.journal))throw Error();if(!confirm('اطلاعات فعلی با محتوای فایل جایگزین شود؟'))return;state={...emptyState,...d};save();toast('بازیابی اطلاعات انجام شد')}catch{toast('فایل پشتیبان معتبر نیست')}finally{e.target.value=''}});
 document.getElementById('clearBtn').addEventListener('click',()=>{if(!confirm('تمام اطلاعات محلی بورس‌یار حذف شود؟ این عملیات قابل بازگشت نیست.'))return;state=structuredClone(emptyState);save();toast('فضای کاری پاک‌سازی شد')});
+
+const themeButton=document.getElementById('themeToggle');
+const savedTheme=localStorage.getItem('boursyar.theme')||'dark';
+document.body.dataset.theme=savedTheme;
+function syncThemeButton(){themeButton.textContent=document.body.dataset.theme==='dark'?'حالت روشن':'حالت تیره';}
+syncThemeButton();
+themeButton.addEventListener('click',()=>{const next=document.body.dataset.theme==='dark'?'light':'dark';document.body.dataset.theme=next;localStorage.setItem('boursyar.theme',next);syncThemeButton();});
+const backTop=document.getElementById('backToTop');
+function updateBackTop(){backTop.classList.toggle('visible',window.scrollY>260);}
+window.addEventListener('scroll',updateBackTop,{passive:true});
+backTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+updateBackTop();
+
 const hash=location.hash.replace('#','');if(titles[hash])go(hash);renderAll();
 })();
 </script>
