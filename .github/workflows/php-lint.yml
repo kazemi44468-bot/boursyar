@@ -1,0 +1,27 @@
+name: PHP syntax checks
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '02-development/server/**/*.php'
+      - '.github/workflows/php-lint.yml'
+  pull_request:
+    paths:
+      - '02-development/server/**/*.php'
+      - '.github/workflows/php-lint.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  php-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+      - name: Lint PHP files
+        run: |
+          find 02-development/server -type f -name '*.php' -print0 | xargs -0 -n1 php -l
