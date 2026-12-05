@@ -456,7 +456,7 @@
 - `index.html`
 - `01-planning/01-reference-plans/comprehensive-stock-market-plan.html`
 - `01-planning/01-reference-plans/boursyar-tarh.html`
-- `01-planning/01-reference-plans/boursyar-education-platform.html` (در این مرحله ایجاد می‌شود)
+- `01-planning/01-reference-plans/boursyar-education-platform.html` (ایجاد شد)
 - `01-planning/01-reference-plans/README.md`
 - `01-planning/assets/js/sidebar.js`
 - `01-planning/assets/js/page-nav.js`
@@ -467,3 +467,5 @@
 - کنترل وجود مقصد تمام پیوندهای داخلی و منوهای بالایی.
 - بررسی syntax فایل‌های JavaScript.
 - کنترل رندر دسکتاپ و موبایل و وضعیت انتشار GitHub Pages؛ آزمون بصری فقط پس از اجرای مرورگر قابل تأیید است.
+
+- در بازبینی نهایی، نشانی قدیمی ماتریس یکپارچگی نیز مستقیماً به بخش ماتریس در سند مادر هدایت شد؛ دسته‌بندی منوی بالایی برای همه فصل‌های منتقل‌شده تکمیل شد.
