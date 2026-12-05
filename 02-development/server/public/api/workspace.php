@@ -63,7 +63,7 @@ try {
    $name=$clean($input['account_name']??'حساب آزمایشی',120);$cash=$number($input['initial_cash']??0,1);
    $st=$db->prepare('INSERT INTO simulator_accounts(user_id,account_name,initial_cash,cash_balance) VALUES(?,?,?,?)');$st->execute([$userId,$name?:'حساب آزمایشی',$cash,$cash]);ws_out(200,['ok'=>true,'id'=>(int)$db->lastInsertId()]);
   case 'sim_ledger':
-   $accountId=(int)($_GET['account_id']??0);$st=$db->prepare('SELECT id,side,quantity,unit_price,fee_amount,gross_amount,executed_at,note FROM simulator_ledger WHERE account_id=? AND account_id IN (SELECT id FROM simulator_accounts WHERE user_id=?) ORDER BY executed_at DESC,id DESC LIMIT 200');$st->execute([$accountId,$userId]);ws_out(200,['ok'=>true,'items'=>$st->fetchAll()]);
+   $accountId=(int)($_GET['account_id']??0);$st=$db->prepare('SELECT l.id,i.symbol,l.side,l.quantity,l.unit_price,l.fee_amount,l.gross_amount,l.executed_at,l.note FROM simulator_ledger l JOIN instruments i ON i.id=l.instrument_id WHERE l.account_id=? AND l.account_id IN (SELECT id FROM simulator_accounts WHERE user_id=?) ORDER BY l.executed_at DESC,l.id DESC LIMIT 200');$st->execute([$accountId,$userId]);ws_out(200,['ok'=>true,'items'=>$st->fetchAll()]);
   case 'sim_trade':
    if($method!=='POST')ws_out(405,['ok'=>false,'error'=>'روش درخواست مجاز نیست.']);
    $accountId=(int)($input['account_id']??0);$code=$clean($input['instrument_code']??'',32);$symbol=$clean($input['symbol']??'',40);$side=$clean($input['side']??'',8);$qty=$number($input['quantity']??0,0.000001);$price=$number($input['unit_price']??0,0.000001);$fee=$number($input['fee_amount']??0,0);$note=$clean($input['note']??'',1000);
