@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مدیریت سامانه | بورس‌یار</title>
+<style>
+@font-face{font-family:Vazir;src:url('../02-development/assets/fonts/Vazirmatn-Regular.woff2')}@font-face{font-family:Vazir;src:url('../02-development/assets/fonts/Vazirmatn-Bold.woff2');font-weight:700}
+:root{--ink:#263a35;--muted:#75847e;--line:#e4ebe7;--green:#367c6c;--pale:#edf6f1;--bg:#f5f8f6;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazir,sans-serif;font-size:13px;line-height:1.8}
+.shell{min-height:100vh;display:grid;grid-template-columns:245px minmax(0,1fr)}
+aside{background:#fff;border-left:1px solid var(--line);padding:22px 15px;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:10px;padding:2px 8px 22px;border-bottom:1px solid var(--line)}.mark{width:38px;height:38px;border-radius:12px;background:#e8f3ed;color:var(--green);display:grid;place-items:center;font-weight:700;font-size:18px}.brand strong{display:block;font-size:15px}.brand small{color:var(--muted);font-size:10px}
+.navtitle{color:#9aa7a1;font-size:10px;padding:18px 10px 6px}.nav{display:grid;gap:4px}.nav button{font:inherit;text-align:right;border:0;background:transparent;color:#53645d;padding:9px 11px;border-radius:9px;cursor:pointer;width:100%;display:flex;align-items:center;gap:9px}.nav button:hover,.nav button.active{background:var(--pale);color:#286b5b;font-weight:700}.nav .dot{width:7px;height:7px;border-radius:50%;background:#a9b8b0}.nav button.active .dot{background:#4b967e}
+.aside-foot{position:absolute;bottom:18px;right:18px;left:18px;padding:12px;border:1px solid var(--line);border-radius:11px;color:var(--muted);font-size:10px}
+main{min-width:0}.topbar{height:64px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px}.crumb{color:var(--muted);font-size:11px}.user{display:flex;align-items:center;gap:9px}.avatar{width:31px;height:31px;border-radius:50%;background:#edf4ef;color:#397866;display:grid;place-items:center;font-weight:700}
+.content{max-width:1280px;margin:auto;padding:28px}.pagehead{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:20px}.pagehead h1{font-size:22px;margin:0 0 4px}.pagehead p{color:var(--muted);margin:0;font-size:12px}.tag{border:1px solid #e8d9b6;background:#fffaf0;color:#8c6b2e;border-radius:30px;padding:5px 11px;font-size:10px;white-space:nowrap}
+.notice{background:#f4f8f5;border:1px solid #dce9e1;border-radius:12px;padding:12px 15px;color:#536d61;margin-bottom:18px;font-size:11px}.notice b{color:#2e6e5c}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}.stat,.panel{background:#fff;border:1px solid var(--line);border-radius:13px}.stat{padding:15px}.stat label{display:block;color:var(--muted);font-size:10px}.stat strong{font-size:21px;display:block;margin:4px 0}.stat small{color:#89968f;font-size:10px}
+.grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(280px,.7fr);gap:14px}.panel{padding:17px;margin-bottom:14px}.panel h2{font-size:14px;margin:0 0 14px}.panelhead{display:flex;justify-content:space-between;align-items:center;gap:10px}.sub{color:var(--muted);font-size:10px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:grid;gap:5px}.field.full{grid-column:1/-1}.field label{font-size:11px;color:#586b62}.field input,.field select{font:inherit;width:100%;border:1px solid #dfe7e2;border-radius:8px;padding:9px 10px;background:#fbfcfb;color:var(--ink);outline:none}.field input:focus,.field select:focus{border-color:#86b6a2;box-shadow:0 0 0 3px #edf6f1}.field input[readonly]{background:#f6f8f6;color:#63736c}.field input:disabled{background:#f3f5f3;color:#9aa49f}
+.helper{font-size:10px;color:#8a9690}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.btn{border:1px solid #dce7e1;background:#fff;color:#486157;border-radius:8px;padding:8px 13px;font:inherit;cursor:pointer}.btn.primary{background:#eaf4ee;border-color:#cfe3d7;color:#286c59;font-weight:700}.btn:disabled{opacity:.55;cursor:not-allowed}
+.rows{display:grid;gap:0}.rowitem{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #eef2ef}.rowitem:last-child{border:0}.rowitem strong{font-size:11px}.rowitem small{display:block;color:var(--muted);font-size:10px}.pill{border-radius:20px;padding:3px 8px;background:#f2f5f3;color:#738078;font-size:9px;white-space:nowrap}.pill.wait{background:#fff7e8;color:#987b42}.pill.ok{background:#edf6f0;color:#478168}
+.table{width:100%;border-collapse:collapse;font-size:10px}.table th,.table td{text-align:right;padding:9px 7px;border-bottom:1px solid #edf1ee}.table th{color:#87948d;font-weight:400}.table td{color:#52645b}
+.section{display:none}.section.active{display:block}.toast{position:fixed;bottom:20px;left:20px;background:#294e43;color:#fff;padding:10px 16px;border-radius:9px;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:translateY(0)}
+@media(max-width:900px){.shell{grid-template-columns:205px minmax(0,1fr)}.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}}
+@media(max-width:650px){.shell{display:block}aside{height:auto;position:relative;padding:12px}.brand{padding-bottom:10px}.navtitle,.aside-foot{display:none}.nav{display:flex;overflow:auto;padding-top:10px}.nav button{white-space:nowrap;width:auto;font-size:11px}.topbar{padding:0 15px}.content{padding:18px 13px}.pagehead{display:block}.tag{display:inline-block;margin-top:10px}.fields{grid-template-columns:1fr}.field.full{grid-column:auto}}
+</style></head>
+<body>
+<div class="shell">
+<aside>
+ <div class="brand"><div class="mark">ب</div><div><strong>بورس‌یار</strong><small>مرکز مدیریت سامانه</small></div></div>
+ <div class="navtitle">مدیریت کلان</div>
+ <nav class="nav">
+  <button class="active" data-section="overview"><span class="dot"></span>نمای کلی مدیریت</button>
+  <button data-section="database"><span class="dot"></span>پایگاه داده و اتصال</button>
+  <button data-section="tables"><span class="dot"></span>ساختار جداول</button>
+  <button data-section="users"><span class="dot"></span>مدیریت کاربران</button>
+  <button data-section="security"><span class="dot"></span>امنیت و دسترسی</button>
+  <button data-section="backup"><span class="dot"></span>پشتیبان‌گیری</button>
+  <button data-section="system"><span class="dot"></span>تنظیمات سامانه</button>
+ </nav>
+ <div class="navtitle">بازگشت به محصول</div>
+ <nav class="nav"><a href="../index.html" style="text-decoration:none;color:inherit"><button type="button"><span class="dot"></span>صفحه اصلی بورس‌یار</button></a></nav>
+ <div class="aside-foot">این صفحه نسخه پیش‌نمایش رابط مدیریت است. هیچ اتصال یا تغییری روی پایگاه داده انجام نمی‌شود.</div>
+</aside>
+<main>
+ <div class="topbar"><div class="crumb">بورس‌یار　/　مدیریت سامانه</div><div class="user"><span>مدیر سامانه</span><div class="avatar">م</div></div></div>
+ <div class="content">
+  <header class="pagehead"><div><h1 id="pageTitle">نمای کلی مدیریت</h1><p id="pageDesc">کنترل وضعیت زیرساخت، پایگاه داده و اجزای اصلی بورس‌یار</p></div><span class="tag">محیط پیش‌نمایش · بدون اتصال واقعی</span></header>
+  <div class="notice"><b>توجه:</b> این پنل روی GitHub Pages نمایش داده می‌شود. فیلدهای اطلاعات عمومی صرفاً برای بررسی چیدمان هستند؛ رمز دیتابیس در این نسخه قابل ورود یا ذخیره نیست و دکمه اتصال واقعی غیرفعال است.</div>
+  <section class="section active" id="overview">
+   <div class="stats">
+    <div class="stat"><label>وضعیت پایگاه داده</label><strong>—</strong><small>هنوز متصل نشده</small></div>
+    <div class="stat"><label>جداول تعریف‌شده در طرح</label><strong>۱۱</strong><small>ساختار اولیه پروژه</small></div>
+    <div class="stat"><label>کاربران سامانه</label><strong>۱</strong><small>حساب مدیر اولیه در طرح نصب</small></div>
+    <div class="stat"><label>آخرین پشتیبان</label><strong>—</strong><small>هنوز ثبت نشده</small></div>
+   </div>
+   <div class="grid">
+    <div class="panel"><div class="panelhead"><h2>وضعیت اجزای سامانه</h2><span class="sub">نمایش وضعیت توسعه</span></div><div class="rows">
+     <div class="rowitem"><div><strong>هسته ورود و نشست کاربران</strong><small>پیاده‌سازی PHP در بسته سرور</small></div><span class="pill wait">نیازمند استقرار</span></div>
+     <div class="rowitem"><div><strong>پایگاه داده MySQL</strong><small>اسکیما و نصب‌گر آماده بررسی</small></div><span class="pill wait">اتصال آزمایش نشده</span></div>
+     <div class="rowitem"><div><strong>داده‌های بازار</strong><small>درگاه آزمایشی منبع بازار</small></div><span class="pill wait">پایلوت</span></div>
+     <div class="rowitem"><div><strong>ماژول‌های معاملاتی و پرتفوی</strong><small>در صف توسعه مرحله‌ای</small></div><span class="pill">در حال طراحی</span></div>
+    </div></div>
+    <div class="panel"><h2>دسترسی سریع</h2><div class="rows">
+     <div class="rowitem"><strong>تنظیم اتصال پایگاه داده</strong><button class="btn" data-go="database">مشاهده</button></div>
+     <div class="rowitem"><strong>ساختار جداول</strong><button class="btn" data-go="tables">مشاهده</button></div>
+     <div class="rowitem"><strong>امنیت و دسترسی</strong><button class="btn" data-go="security">مشاهده</button></div>
+    </div></div>
+   </div>
+  </section>
+  <section class="section" id="database">
+   <div class="grid">
+    <div class="panel"><div class="panelhead"><h2>تنظیمات اتصال پایگاه داده</h2><span class="pill wait">غیرفعال تا استقرار سرور</span></div>
+     <div class="fields">
+      <div class="field"><label>نوع پایگاه داده</label><input value="MySQL / MariaDB" readonly></div>
+      <div class="field"><label>میزبان پایگاه داده</label><input value="localhost" readonly></div>
+      <div class="field"><label>نام پایگاه داده</label><input value="boursyaranweb_boursyar" readonly></div>
+      <div class="field"><label>نام کاربری پایگاه داده</label><input value="boursyaranweb_boursyar" readonly></div>
+      <div class="field full"><label>رمز عبور پایگاه داده</label><input type="password" placeholder="در نسخه سرور و فقط از طریق HTTPS وارد می‌شود" disabled><span class="helper">برای جلوگیری از افشای رمز، این فیلد در پیش‌نمایش عمداً غیرفعال است.</span></div>
+      <div class="field"><label>نسخه موردنیاز PHP</label><input value="PHP 8.1 یا بالاتر" readonly></div>
+      <div class="field"><label>درایور موردنیاز</label><input value="PDO MySQL" readonly></div>
+     </div>
+     <div class="actions"><button class="btn primary" disabled>آزمون اتصال واقعی</button><button class="btn" id="copyConfig">کپی مشخصات غیرمحرمانه</button></div>
+     <p class="helper" id="configFeedback">این فرم در حال حاضر هیچ داده‌ای را ارسال، ذخیره یا به GitHub منتقل نمی‌کند.</p>
+    </div>
+    <div class="panel"><h2>وضعیت اتصال</h2><div class="rows">
+     <div class="rowitem"><div><strong>اتصال به MySQL</strong><small>نیازمند اجرای PHP روی هاست</small></div><span class="pill wait">بررسی نشده</span></div>
+     <div class="rowitem"><div><strong>ساخت جداول</strong><small>از طریق نصب‌گر سرور</small></div><span class="pill wait">اجرا نشده</span></div>
+     <div class="rowitem"><div><strong>ذخیره تنظیمات امن</strong><small>خارج از DocumentRoot</small></div><span class="pill wait">اجرا نشده</span></div>
+    </div></div>
+   </div>
+  </section>
+  <section class="section" id="tables">
+   <div class="panel"><h2>ساختار اولیه جداول پایگاه داده</h2><p class="sub">فهرست زیر بر اساس اسکیما فعلی پروژه است؛ به معنی ایجاد شدن جداول روی دیتابیس شما نیست.</p><table class="table"><thead><tr><th>نام جدول</th><th>کاربرد</th><th>وضعیت</th></tr></thead><tbody>
+   <tr><td>users</td><td>حساب‌های کاربری و نقش‌ها</td><td>تعریف‌شده در اسکیما</td></tr><tr><td>user_sessions_audit</td><td>ثبت رویدادهای نشست</td><td>تعریف‌شده در اسکیما</td></tr><tr><td>app_settings</td><td>تنظیمات سامانه</td><td>تعریف‌شده در اسکیما</td></tr><tr><td>instruments</td><td>فهرست نمادها و ابزارها</td><td>تعریف‌شده در اسکیما</td></tr><tr><td>market_quotes</td><td>قیمت‌های بازار</td><td>تعریف‌شده در اسکیما</td></tr><tr><td>market_observations</td><td>مشاهدات و تاریخچه داده</td><td>تعریف‌شده در اسکیما</td></tr><tr><td>market_collection_runs</td><td>دفعات دریافت داده</td><td>تعریف‌شده در اسکیما</td></tr><tr><td>analysis_decisions</td><td>خروجی تحلیل و تصمیم</td><td>تعریف‌شده در اسکیما</td></tr><tr><td>simulator_accounts</td><td>حساب‌های شبیه‌ساز</td><td>تعریف‌شده در اسکیما</td></tr><tr><td>simulator_ledger</td><td>دفتر رویدادهای شبیه‌ساز</td><td>تعریف‌شده در اسکیما</td></tr><tr><td>backup_records</td><td>سوابق پشتیبان‌گیری</td><td>تعریف‌شده در اسکیما</td></tr>
+   </tbody></table></div>
+  </section>
+  <section class="section" id="users"><div class="panel"><h2>مدیریت کاربران</h2><div class="rows"><div class="rowitem"><div><strong>admingomnam</strong><small>مدیر سامانه · حساب اولیه در نصب سرور</small></div><span class="pill wait">ایجاد پس از نصب</span></div></div><p class="sub">افزودن کاربر، تعیین نقش، فعال/غیرفعال‌سازی و بازنشانی رمز در نسخه سرور پیاده‌سازی و کنترل می‌شود.</p></div></section>
+  <section class="section" id="security"><div class="panel"><h2>امنیت و دسترسی</h2><div class="rows"><div class="rowitem"><strong>نگهداری رمز دیتابیس خارج از پوشه عمومی</strong><span class="pill ok">در معماری پیش‌بینی شده</span></div><div class="rowitem"><strong>اجبار تغییر رمز مدیر در اولین ورود</strong><span class="pill ok">در کد سرور پیش‌بینی شده</span></div><div class="rowitem"><strong>HTTPS و نشست امن</strong><span class="pill wait">نیازمند آزمون روی هاست</span></div><div class="rowitem"><strong>محدودسازی تلاش ورود و ثبت ممیزی</strong><span class="pill wait">نیازمند تکمیل و آزمون</span></div></div></div></section>
+  <section class="section" id="backup"><div class="panel"><h2>پشتیبان‌گیری و بازیابی</h2><p>سیاست پشتیبان‌گیری، نگهداری نسخه‌ها، بازیابی آزمایشی و کنترل ظرفیت هاست در این بخش مدیریت خواهد شد.</p><span class="pill wait">عملیات سرور هنوز فعال نشده است</span></div></section>
+  <section class="section" id="system"><div class="panel"><h2>تنظیمات سامانه</h2><div class="rows"><div class="rowitem"><strong>نام سامانه</strong><span>بورس‌یار</span></div><div class="rowitem"><strong>زبان رابط</strong><span>فارسی</span></div><div class="rowitem"><strong>جهت نمایش</strong><span>راست‌به‌چپ</span></div><div class="rowitem"><strong>منطقه زمانی</strong><span>قابل تنظیم در نسخه عملیاتی</span></div></div></div></section>
+ </div>
+</main></div><div class="toast" id="toast"></div>
+<script>
+const titles={overview:['نمای کلی مدیریت','کنترل وضعیت زیرساخت، پایگاه داده و اجزای اصلی بورس‌یار'],database:['پایگاه داده و اتصال','مشخصات اتصال و وضعیت آماده‌سازی پایگاه داده'],tables:['ساختار جداول','نمایش ساختار داده تعریف‌شده در نسخه فعلی'],users:['مدیریت کاربران','حساب‌ها، نقش‌ها و سطح دسترسی'],security:['امنیت و دسترسی','کنترل‌های امنیتی و وضعیت پیاده‌سازی'],backup:['پشتیبان‌گیری','سیاست نگهداری و بازیابی اطلاعات'],system:['تنظیمات سامانه','پیکربندی عمومی بورس‌یار']};
+function show(id){document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('[data-section]').forEach(x=>x.classList.toggle('active',x.dataset.section===id));document.getElementById('pageTitle').textContent=titles[id][0];document.getElementById('pageDesc').textContent=titles[id][1];}
+document.querySelectorAll('[data-section]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.section)));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.go)));
+function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2200)}
+document.getElementById('copyConfig').addEventListener('click',()=>{const t='DB_HOST=localhost\nDB_NAME=boursyaranweb_boursyar\nDB_USER=boursyaranweb_boursyar\nDB_PASSWORD=[در این پیش‌نمایش وارد نشود]';if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(()=>toast('مشخصات غیرمحرمانه کپی شد')).catch(()=>toast('امکان کپی خودکار وجود ندارد'))}else toast('مرورگر امکان کپی امن را فراهم نکرد')});
+</script></body></html>
