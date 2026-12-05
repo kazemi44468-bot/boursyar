@@ -87,4 +87,4 @@ try {
   default: ws_out(404,['ok'=>false,'error'=>'عملیات شناخته نشد.']);
  }
 } catch(InvalidArgumentException $e){if($db->inTransaction())$db->rollBack();ws_out(422,['ok'=>false,'error'=>$e->getMessage()]);}
-catch(Throwable $e){if($db->inTransaction())$db->rollBack();error_log('Boursyar workspace API: '.$e->getMessage());ws_out(500,['ok'=>false,'error'=>'اجرای عملیات ناموفق بود.','details'=>$e->getMessage()]);}
+catch(Throwable $e){if($db->inTransaction())$db->rollBack();error_log('Boursyar workspace API: '.$e->getMessage());ws_out(500,['ok'=>false,'error'=>'اجرای عملیات ناموفق بود.']);}
