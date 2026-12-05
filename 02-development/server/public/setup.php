@@ -28,7 +28,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$done) {
         $error = 'رمز کاربر دیتابیس را وارد کنید.';
     } elseif (!extension_loaded('pdo_mysql')) {
         $error = 'افزونه pdo_mysql روی هاست فعال نیست.';
-    } elseif (!in_array(preg_replace('/:\\d+$/', '', (string)($_SERVER['HTTP_HOST'] ?? '')), ['localhost','127.0.0.1','[::1]'], true) && (empty($_SERVER['HTTPS']) || $_SERVER['HTTPS'] === 'off')) {
+    } elseif (!in_array(explode(':', (string)($_SERVER['HTTP_HOST'] ?? ''))[0], ['localhost','127.0.0.1','[::1]'], true) && (empty($_SERVER['HTTPS']) || $_SERVER['HTTPS'] === 'off')) {
         $error = 'برای نصب روی میزبان غیرمحلی، HTTPS باید فعال باشد.';
     } else {
         $lock = null;
