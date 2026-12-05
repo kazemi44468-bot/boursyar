@@ -6,11 +6,15 @@ $privateDir = dirname($docRoot) . DIRECTORY_SEPARATOR . 'boursyar-private';
 $configFile = $privateDir . DIRECTORY_SEPARATOR . 'config.php';
 $lockFile = $privateDir . DIRECTORY_SEPARATOR . 'install.lock';
 $done = is_file($configFile);
+if (session_status() !== PHP_SESSION_ACTIVE) { session_name('boursyar_setup'); session_start(); }
+if (empty($_SESSION['setup_csrf'])) $_SESSION['setup_csrf'] = bin2hex(random_bytes(32));
 $error = '';
 $success = false;
 $adminPassword = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$done) {
+    $sentToken = (string)($_POST['csrf'] ?? '');
+    if (!$sentToken || !hash_equals((string)$_SESSION['setup_csrf'], $sentToken)) { http_response_code(419); exit('درخواست نصب معتبر نیست؛ صفحه را تازه‌سازی کنید.'); }
     $dbHost = trim((string)($_POST['db_host'] ?? 'localhost'));
     $dbName = trim((string)($_POST['db_name'] ?? 'boursyaranweb_boursyar'));
     $dbUser = trim((string)($_POST['db_user'] ?? 'boursyaranweb_boursyar'));
@@ -24,8 +28,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$done) {
         $error = 'رمز کاربر دیتابیس را وارد کنید.';
     } elseif (!extension_loaded('pdo_mysql')) {
         $error = 'افزونه pdo_mysql روی هاست فعال نیست.';
-    } elseif (empty($_SERVER['HTTPS']) || $_SERVER['HTTPS'] === 'off') {
-        $error = 'برای راه‌اندازی، ابتدا گواهی SSL دامنه را فعال کنید.';
+    } elseif (!in_array((string)($_SERVER['HTTP_HOST'] ?? ''), ['localhost','127.0.0.1','[::1]'], true) && (empty($_SERVER['HTTPS']) || $_SERVER['HTTPS'] === 'off')) {
+        $error = 'برای نصب روی میزبان غیرمحلی، HTTPS باید فعال باشد.';
     } else {
         $lock = null;
         try {
@@ -57,8 +61,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$done) {
             $stmt->execute(['admingomnam', password_hash($adminPassword, PASSWORD_DEFAULT)]);
 
             $config = [
-                'app_env' => 'production',
-                'app_url' => 'https://boursyaran.ir',
+                'app_env' => 'local',
                 'timezone' => 'Asia/Tehran',
                 'session_name' => 'boursyar_session',
                 'db' => ['host' => $dbHost, 'port' => 3306, 'database' => $dbName, 'username' => $dbUser, 'password' => $dbPass, 'charset' => 'utf8mb4'],
@@ -94,7 +97,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$done) {
 <?php if($done): ?><div class="msg ok">سامانه قبلاً راه‌اندازی شده است. <a href="login.php">ورود به بورس‌یار</a></div>
 <?php elseif($success): ?><div class="msg ok">اتصال پایگاه داده برقرار شد و ساختار جداول با موفقیت ایجاد شد. حساب مدیر نیز ساخته شد. این رمز فقط همین یک‌بار نمایش داده می‌شود؛ آن را نگهداری کنید و پس از ورود تغییر دهید.</div><p>نام کاربری مدیر: <b>admingomnam</b></p><div class="credential"><?=htmlspecialchars($adminPassword, ENT_QUOTES, 'UTF-8')?></div><p><a href="login.php">ورود به سامانه</a></p>
 <?php else: ?><?php if($error): ?><div class="msg"><?=htmlspecialchars($error, ENT_QUOTES, 'UTF-8')?></div><?php endif; ?>
-<form method="post" autocomplete="off">
+<form method="post" autocomplete="off"><input type="hidden" name="csrf" value="<?=htmlspecialchars((string)$_SESSION['setup_csrf'], ENT_QUOTES, 'UTF-8')?>">
 <div class="grid"><div><label>میزبان دیتابیس</label><input name="db_host" value="localhost" required></div><div><label>نام دیتابیس</label><input name="db_name" value="boursyaranweb_boursyar" required></div><div><label>نام کاربر دیتابیس</label><input name="db_user" value="boursyaranweb_boursyar" required></div><div><label>رمز دیتابیس</label><input type="password" name="db_pass" required autocomplete="new-password"></div></div>
 <button type="submit">بررسی اتصال و نصب خودکار</button></form>
 <div class="hint">نیازی به ساخت فایل تنظیمات، ایجاد کلید نصب یا اجرای دستی SQL نیست. نصب‌گر پوشه خصوصی را خودش ایجاد می‌کند. در صورت منع دسترسی نوشتن از سوی هاست، فقط همان مجوز میزبانی باید اصلاح شود.</div>
