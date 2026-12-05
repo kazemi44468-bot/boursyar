@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f8f6">
+<title>بورس‌یار | میزکار</title>
+<style>
+@font-face{font-family:Vazirmatn;src:url('../assets/fonts/Vazirmatn-Regular.woff2')}@font-face{font-family:Vazirmatn;src:url('../assets/fonts/Vazirmatn-Bold.woff2');font-weight:700}
+:root{--ink:#293b35;--muted:#84918a;--line:#e7ede9;--green:#4c8875;--green-dark:#356c5d;--pale:#edf5f0;--bg:#f6f8f6;--white:#fff;--gold:#b89a61;--red:#bd7569;--shadow:0 8px 26px rgba(40,70,55,.045}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.9 Vazirmatn,Tahoma,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:grid;grid-template-columns:244px minmax(0,1fr)}
+.sidebar{background:#fff;border-left:1px solid var(--line);padding:19px 13px;position:sticky;top:0;height:100vh;overflow:auto;z-index:5}
+.brand{display:flex;align-items:center;gap:11px;padding:2px 9px 19px;border-bottom:1px solid var(--line);margin-bottom:13px}.brand-mark{width:39px;height:39px;border-radius:13px;background:#eaf3ed;color:var(--green-dark);display:grid;place-items:center;font-size:19px;font-weight:700}.brand strong{display:block;font-size:17px}.brand small{display:block;color:var(--muted);font-size:10px}
+.nav-caption{font-size:10px;color:#a1aca5;padding:13px 12px 4px}.nav{display:grid;gap:3px}.nav button{width:100%;display:flex;align-items:center;gap:11px;border:0;background:transparent;color:#65756d;border-radius:9px;padding:9px 11px;text-align:right;font-size:12px;transition:.15s}.nav button:hover,.nav button.active{background:var(--pale);color:var(--green-dark);font-weight:700}.nav-icon{width:18px;text-align:center;color:#8da397;font-size:14px}.nav button.active .nav-icon{color:var(--green)}
+.side-bottom{margin:22px 4px 0;padding:12px;border:1px solid var(--line);border-radius:11px;color:var(--muted);font-size:10px;background:#fbfcfb}.side-bottom b{display:block;color:#587166;font-size:11px;margin-bottom:3px}
+.main{min-width:0}.topbar{height:67px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 29px;position:sticky;top:0;z-index:4}.top-title{font-weight:700;font-size:13px}.top-sub{color:var(--muted);font-size:10px}.top-actions{display:flex;align-items:center;gap:10px}.local-tag{background:#f1f6f2;border:1px solid #e2ece5;border-radius:20px;color:#668072;padding:4px 10px;font-size:10px}.avatar{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#edf4ef;color:var(--green-dark);font-weight:700}
+.content{max-width:1450px;margin:auto;padding:25px 29px 42px}.page{display:none}.page.active{display:block;animation:appear .18s ease}@keyframes appear{from{opacity:.5;transform:translateY(3px)}to{opacity:1;transform:none}}
+.page-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:19px}.page-head h1{font-size:21px;margin:0 0 3px}.page-head p{font-size:11px;color:var(--muted);margin:0}.eyebrow{font-size:10px;color:var(--green);margin-bottom:4px}.panel{background:#fff;border:1px solid var(--line);border-radius:13px;padding:17px;box-shadow:var(--shadow)}.panel-title{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:13px}.panel-title h2{font-size:13px;margin:0}.muted{color:var(--muted);font-size:10px}.welcome{background:linear-gradient(110deg,#f0f6f1,#e8f2eb);border:1px solid #e0ebe3;border-radius:15px;padding:20px 22px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:15px}.welcome h1{font-size:20px;color:#3e7463;margin:0 0 3px}.welcome p{font-size:11px;color:#71847a;margin:0}.welcome-mark{width:64px;height:64px;border-radius:20px;background:#fff9;display:grid;place-items:center;color:#6b9985;font-size:28px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin:13px 0}.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 15px}.stat-label{color:var(--muted);font-size:10px}.stat-value{font-size:22px;font-weight:700;color:#477b69;margin:4px 0 0;line-height:1.5}.stat-note{font-size:9px;color:#a0aaa4}
+.dashboard-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(270px,.75fr);gap:13px}.quick-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.quick{border:1px solid var(--line);border-radius:10px;background:#fbfcfb;padding:12px;text-align:right;color:#53685e}.quick:hover{border-color:#b9d3c4;background:#f5faf6}.quick b{display:block;font-size:11px}.quick small{display:block;color:var(--muted);font-size:9px;margin-top:3px}.quick .qicon{display:block;color:#67917d;font-size:16px;margin-bottom:5px}
+.list{display:grid}.list-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #eff2ef}.list-row:last-child{border:0}.list-row b{font-size:11px}.list-row small{display:block;color:var(--muted);font-size:9px}.empty{padding:24px 12px;text-align:center;color:#9aa69f;font-size:11px;border:1px dashed #e2e9e4;border-radius:10px}.empty b{display:block;color:#72867a;font-size:12px;margin-bottom:3px}
+.btn{border:1px solid #dce8e0;border-radius:8px;padding:8px 13px;background:#fff;color:#547063;font-size:11px}.btn:hover{background:#f4f8f5}.btn.primary{background:#eaf4ed;border-color:#d4e6d9;color:#356f5b;font-weight:700}.btn.danger{color:#a96055;background:#fff8f6;border-color:#f0e0dc}.btn.small{padding:5px 9px;font-size:10px}.btn-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.field{display:grid;gap:4px}.field.full{grid-column:1/-1}.field label{font-size:10px;color:#687a70}.field input,.field select,.field textarea{width:100%;min-width:0;border:1px solid #dfe8e2;border-radius:8px;padding:9px 10px;background:#fff;color:var(--ink);font-size:11px;outline:none}.field textarea{min-height:78px;resize:vertical}.field input:focus,.field select:focus,.field textarea:focus{border-color:#9bbfac;box-shadow:0 0 0 3px #f0f6f2}.form-actions{display:flex;gap:8px;align-items:center;margin-top:13px}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}.search{max-width:300px;min-width:160px;border:1px solid #e0e8e2;border-radius:8px;padding:8px 10px;font-size:11px;background:#fff}
+.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:540px;font-size:10px}th,td{text-align:right;padding:10px 9px;border-bottom:1px solid #edf1ee;white-space:nowrap}th{color:#8a9890;font-weight:400;background:#fafcfa}td{color:#52665b}.badge{display:inline-block;padding:3px 8px;border-radius:20px;background:#f0f5f1;color:#62806f;font-size:9px}.badge.gold{background:#faf5e9;color:#9b8250}.badge.red{background:#fbf0ee;color:#aa6b61}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.8fr);gap:13px}.cards-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}.lesson{border:1px solid var(--line);border-radius:11px;padding:14px;background:#fff}.lesson small{color:var(--green);font-size:9px}.lesson b{display:block;font-size:12px;margin:4px 0}.lesson p{font-size:10px;color:var(--muted);margin:0}
+.bar-track{height:7px;background:#eff3f0;border-radius:8px;overflow:hidden}.bar-fill{height:100%;background:#8bb39d;border-radius:8px}.toast{position:fixed;bottom:20px;left:20px;padding:10px 16px;border-radius:9px;background:#365e50;color:#fff;font-size:11px;box-shadow:var(--shadow);opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none;z-index:10}.toast.show{opacity:1;transform:none}
+.mobile-menu{display:none;border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 9px;color:#60756a}
+@media(max-width:1050px){.app{grid-template-columns:215px minmax(0,1fr)}.stats{grid-template-columns:repeat(2,1fr)}.quick-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.app{display:block}.sidebar{position:fixed;right:0;top:0;bottom:0;width:260px;height:100vh;transform:translateX(105%);transition:.2s;box-shadow:var(--shadow)}.sidebar.open{transform:none}.mobile-menu{display:inline-block}.topbar{height:59px;padding:0 13px}.content{padding:17px 13px 30px}.dashboard-grid,.split{grid-template-columns:1fr}.page-head h1{font-size:18px}.welcome{padding:15px}.welcome-mark{width:48px;height:48px}.cards-3{grid-template-columns:1fr}.top-sub{display:none}}
+@media(max-width:460px){.stats{gap:7px}.stat{padding:11px}.stat-value{font-size:19px}.quick-grid{gap:7px}.quick{padding:10px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.page-head{display:block}.page-head .btn-row{margin-top:10px}.local-tag{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+ <div class="brand"><div class="brand-mark">ب</div><div><strong>بورس‌یار</strong><small>دستیار هوشمند بازار سرمایه</small></div></div>
+ <div class="nav-caption">فضای کاری</div>
+ <nav class="nav">
+  <button class="active" data-page="home"><span class="nav-icon">⌂</span>میزکار</button>
+ </nav>
+ <div class="nav-caption">بازار و تصمیم‌گیری</div>
+ <nav class="nav">
+  <button data-page="market"><span class="nav-icon">◫</span>بازار و دیده‌بان</button>
+  <button data-page="analysis"><span class="nav-icon">⌁</span>تحلیل و تصمیم‌یار</button>
+ </nav>
+ <div class="nav-caption">مدیریت سرمایه</div>
+ <nav class="nav">
+  <button data-page="simulator"><span class="nav-icon">⇄</span>شبیه‌ساز معاملات</button>
+  <button data-page="portfolio"><span class="nav-icon">▤</span>مدیریت پرتفوی</button>
+  <button data-page="trades"><span class="nav-icon">≋</span>دفتر معاملات</button>
+  <button data-page="journal"><span class="nav-icon">▧</span>ژورنال معاملاتی</button>
+ </nav>
+ <div class="nav-caption">یادگیری و ارزیابی</div>
+ <nav class="nav">
+  <button data-page="education"><span class="nav-icon">◇</span>آموزش بورس</button>
+  <button data-page="reports"><span class="nav-icon">▥</span>گزارش‌ها و ارزیابی</button>
+ </nav>
+ <div class="nav-caption">تنظیمات</div>
+ <nav class="nav"><button data-page="settings"><span class="nav-icon">⚙</span>تنظیمات شخصی</button></nav>
+ <div class="side-bottom"><b>فضای محلی بورس‌یار</b>اطلاعات این نسخه در همین مرورگر نگهداری می‌شود و به سرور یا پایگاه داده‌ای ارسال نمی‌شود.</div>
+</aside>
+<main class="main">
+ <header class="topbar"><div style="display:flex;align-items:center;gap:10px"><button class="mobile-menu" id="menuToggle" aria-label="بازکردن منو">☰</button><div><div class="top-title" id="topTitle">میزکار بورس‌یار</div><div class="top-sub">محیط شخصی مدیریت و تحلیل سرمایه</div></div></div><div class="top-actions"><span class="local-tag">نسخه محلی · بدون نیاز به نصب</span><div class="avatar">ب</div></div></header>
+ <div class="content">
+  <section class="page active" id="page-home">
+   <div class="welcome"><div><div class="eyebrow">فضای کاری شما</div><h1>به بورس‌یار خوش آمدید</h1><p>بازار را رصد کنید، تحلیل‌هایتان را ثبت کنید و تصمیم‌های معاملاتی را منظم پیش ببرید.</p></div><div class="welcome-mark">ب</div></div>
+   <div class="stats">
+    <div class="stat"><div class="stat-label">نمادهای دیده‌بان</div><div class="stat-value" id="stat-watch">۰</div><div class="stat-note">فهرست شخصی شما</div></div>
+    <div class="stat"><div class="stat-label">تحلیل‌های ثبت‌شده</div><div class="stat-value" id="stat-analysis">۰</div><div class="stat-note">تصمیم‌ها و سناریوها</div></div>
+    <div class="stat"><div class="stat-label">دارایی‌های پرتفوی</div><div class="stat-value" id="stat-assets">۰</div><div class="stat-note">نمادهای ثبت‌شده</div></div>
+    <div class="stat"><div class="stat-label">یادداشت‌های ژورنال</div><div class="stat-value" id="stat-journal">۰</div><div class="stat-note">سوابق معاملاتی شما</div></div>
+   </div>
+   <div class="dashboard-grid">
+    <section class="panel"><div class="panel-title"><h2>دسترسی سریع</h2><span class="muted">ابزارهای پرکاربرد</span></div><div class="quick-grid">
+     <button class="quick" data-go="market"><span class="qicon">◫</span><b>افزودن نماد</b><small>ساخت دیده‌بان شخصی</small></button>
+     <button class="quick" data-go="analysis"><span class="qicon">⌁</span><b>ثبت تحلیل</b><small>ثبت سناریو و استدلال</small></button>
+     <button class="quick" data-go="simulator"><span class="qicon">⇄</span><b>معامله آزمایشی</b><small>تمرین خرید و فروش</small></button>
+     <button class="quick" data-go="journal"><span class="qicon">▧</span><b>یادداشت جدید</b><small>ثبت تجربه معاملاتی</small></button>
+    </div></section>
+    <section class="panel"><div class="panel-title"><h2>وضعیت فضای کاری</h2><span class="badge">محلی</span></div><div class="list">
+     <div class="list-row"><div><b>ذخیره‌سازی اطلاعات</b><small>در مرورگر فعلی</small></div><span class="badge">فعال</span></div>
+     <div class="list-row"><div><b>داده زنده بازار</b><small>در این نسخه متصل نیست</small></div><span class="badge gold">بعداً</span></div>
+     <div class="list-row"><div><b>اتصال کارگزاری</b><small>سفارش واقعی ارسال نمی‌شود</small></div><span class="badge gold">بعداً</span></div>
+    </div></section>
+   </div>
+   <section class="panel" style="margin-top:13px"><div class="panel-title"><h2>آخرین فعالیت‌ها</h2><button class="btn small" data-go="journal">مشاهده ژورنال</button></div><div id="recentActivities" class="empty"><b>هنوز فعالیتی ثبت نشده است</b>با ثبت اولین تحلیل، نماد یا یادداشت، سوابق شما اینجا نمایش داده می‌شود.</div></section>
+  </section>
+
+  <section class="page" id="page-market">
+   <header class="page-head"><div><div class="eyebrow">بازار و دیده‌بان</div><h1>بازار و دیده‌بان</h1><p>فهرست نمادهای موردنظر خود را بسازید و اطلاعات مرجع را به‌صورت دستی ثبت کنید.</p></div><span class="badge gold">داده زنده هنوز متصل نیست</span></header>
+   <div class="split"><section class="panel"><div class="panel-title"><h2>افزودن نماد به دیده‌بان</h2></div><form id="watchForm"><div class="form-grid"><div class="field"><label>نماد</label><input name="symbol" placeholder="مثلاً فولاد" required></div><div class="field"><label>نام شرکت (اختیاری)</label><input name="name" placeholder="نام شرکت"></div><div class="field"><label>بازار</label><select name="market"><option>بورس</option><option>فرابورس</option><option>صندوق</option><option>سایر</option></select></div><div class="field"><label>قیمت مرجع (اختیاری، ریال)</label><input name="price" type="number" min="0" placeholder="فقط در صورت اطلاع"></div></div><div class="form-actions"><button class="btn primary">افزودن به دیده‌بان</button></div></form></section>
+   <section class="panel"><div class="panel-title"><h2>یادآوری داده</h2></div><p class="muted">قیمت‌ها و اطلاعاتی که دستی وارد می‌کنید، داده مرجع شخصی هستند. در این نسخه هیچ عدد بازار به‌صورت ساختگی تولید نمی‌شود و اطلاعات زنده از منبع بیرونی دریافت نمی‌گردد.</p></section></div>
+   <section class="panel" style="margin-top:13px"><div class="toolbar"><div class="panel-title" style="margin:0"><h2>دیده‌بان شخصی</h2><span class="badge" id="watch-total">۰ نماد</span></div><input class="search" id="watchSearch" placeholder="جست‌وجو در دیده‌بان"></div><div id="watchTable"></div></section>
+  </section>
+
+  <section class="page" id="page-analysis">
+   <header class="page-head"><div><div class="eyebrow">تحلیل و تصمیم‌یار</div><h1>ثبت تحلیل و تصمیم</h1><p>فرضیه، شواهد، محدوده‌های قیمتی و شرط ابطال سناریو را ثبت کنید.</p></div></header>
+   <section class="panel"><form id="analysisForm"><div class="form-grid">
+    <div class="field"><label>نماد</label><input name="symbol" required placeholder="نماد مورد تحلیل"></div>
+    <div class="field"><label>نوع تحلیل</label><select name="type"><option>تکنیکال</option><option>بنیادی</option><option>تابلوخوانی</option><option>ترکیبی</option><option>رفتاری</option></select></div>
+    <div class="field"><label>تصمیم</label><select name="decision"><option>زیر نظر</option><option>سناریوی خرید</option><option>سناریوی فروش</option><option>نگهداری</option><option>عدم ورود</option></select></div>
+    <div class="field"><label>افق زمانی</label><select name="horizon"><option>کوتاه‌مدت</option><option>میان‌مدت</option><option>بلندمدت</option></select></div>
+    <div class="field"><label>قیمت مرجع (ریال)</label><input name="reference" type="number" min="0" placeholder="اختیاری"></div>
+    <div class="field"><label>هدف قیمتی (ریال)</label><input name="target" type="number" min="0" placeholder="اختیاری"></div>
+    <div class="field"><label>شرط ابطال / حد ریسک</label><input name="invalidation" placeholder="شرط خروج از سناریو"></div>
+    <div class="field"><label>درجه اطمینان (از ۱ تا ۱۰۰)</label><input name="confidence" type="number" min="1" max="100" placeholder="مثلاً ۶۵"></div>
+    <div class="field full"><label>فرضیه و استدلال</label><textarea name="thesis" required placeholder="دلیل شکل‌گیری این تحلیل را بنویسید..."></textarea></div>
+    <div class="field full"><label>شواهد و نکات تکمیلی</label><textarea name="evidence" placeholder="منابع، داده‌ها و شواهد پشتیبان"></textarea></div>
+   </div><div class="form-actions"><button class="btn primary">ذخیره تحلیل</button><button type="reset" class="btn">پاک‌کردن فرم</button></div></form></section>
+   <section class="panel" style="margin-top:13px"><div class="toolbar"><h2 style="font-size:13px;margin:0">تحلیل‌های ثبت‌شده</h2><input class="search" id="analysisSearch" placeholder="جست‌وجوی نماد"></div><div id="analysisTable"></div></section>
+  </section>
+
+  <section class="page" id="page-simulator">
+   <header class="page-head"><div><div class="eyebrow">مدیریت سرمایه</div><h1>شبیه‌ساز معاملات</h1><p>یک حساب مجازی بسازید و خرید و فروش تمرینی را ثبت کنید؛ این بخش به کارگزاری متصل نیست.</p></div></header>
+   <div class="split"><section class="panel"><div class="panel-title"><h2>ایجاد حساب مجازی</h2></div><form id="accountForm"><div class="form-grid"><div class="field"><label>نام حساب</label><input name="name" value="حساب آزمایشی اصلی" required></div><div class="field"><label>سرمایه اولیه (ریال)</label><input name="cash" type="number" min="1" required placeholder="مثلاً ۱۰۰۰۰۰۰۰۰۰"></div></div><div class="form-actions"><button class="btn primary">ایجاد حساب</button></div></form></section>
+   <section class="panel"><div class="panel-title"><h2>حساب‌های شما</h2></div><div id="accountsList" class="empty">هنوز حساب مجازی ایجاد نشده است.</div></section></div>
+   <section class="panel" style="margin-top:13px"><div class="panel-title"><h2>ثبت معامله آزمایشی</h2></div><form id="tradeForm"><div class="form-grid">
+    <div class="field"><label>حساب</label><select name="account" id="tradeAccount" required></select></div><div class="field"><label>نماد</label><input name="symbol" required placeholder="مثلاً فولاد"></div>
+    <div class="field"><label>نوع معامله</label><select name="side"><option value="buy">خرید</option><option value="sell">فروش</option></select></div><div class="field"><label>تعداد</label><input name="qty" type="number" min="0.000001" step="any" required></div>
+    <div class="field"><label>قیمت هر واحد (ریال)</label><input name="price" type="number" min="0.000001" step="any" required></div><div class="field"><label>کارمزد (ریال)</label><input name="fee" type="number" min="0" value="0"></div>
+    <div class="field full"><label>یادداشت</label><input name="note" placeholder="اختیاری"></div>
+   </div><div class="form-actions"><button class="btn primary">ثبت معامله</button></div></form><div id="tradeMessage" class="muted" style="margin-top:9px"></div></section>
+   <section class="panel" style="margin-top:13px"><div class="panel-title"><h2>وضعیت حساب انتخاب‌شده</h2></div><div id="accountDetail" class="empty">برای مشاهده مانده حساب، ابتدا یک حساب مجازی ایجاد کنید.</div></section>
+  </section>
+
+  <section class="page" id="page-portfolio">
+   <header class="page-head"><div><div class="eyebrow">مدیریت سرمایه</div><h1>مدیریت پرتفوی</h1><p>دارایی‌ها و بهای تمام‌شده را ثبت کنید و ترکیب پرتفوی را زیر نظر بگیرید.</p></div></header>
+   <section class="panel"><form id="portfolioForm"><div class="form-grid"><div class="field"><label>نماد</label><input name="symbol" required></div><div class="field"><label>نام شرکت (اختیاری)</label><input name="name"></div><div class="field"><label>تعداد</label><input name="qty" type="number" min="0.000001" step="any" required></div><div class="field"><label>میانگین بهای تمام‌شده هر واحد (ریال)</label><input name="cost" type="number" min="0.000001" step="any" required></div></div><div class="form-actions"><button class="btn primary">ثبت دارایی</button></div></form></section>
+   <section class="panel" style="margin-top:13px"><div class="panel-title"><h2>دارایی‌های پرتفوی</h2><span class="badge" id="portfolio-total">۰ دارایی</span></div><div id="portfolioTable"></div></section>
+  </section>
+
+  <section class="page" id="page-trades">
+   <header class="page-head"><div><div class="eyebrow">مدیریت سرمایه</div><h1>دفتر معاملات</h1><p>تاریخچه معاملات ثبت‌شده در حساب‌های مجازی.</p></div><button class="btn" data-go="simulator">رفتن به شبیه‌ساز</button></header>
+   <section class="panel"><div class="toolbar"><h2 style="font-size:13px;margin:0">سوابق خرید و فروش</h2><span class="badge" id="trades-total">۰ معامله</span></div><div id="tradesTable"></div></section>
+  </section>
+
+  <section class="page" id="page-journal">
+   <header class="page-head"><div><div class="eyebrow">ثبت تجربه و یادگیری</div><h1>ژورنال معاملاتی</h1><p>منطق تصمیم، احساسات، مدیریت ریسک و نتیجه هر تجربه را ثبت کنید.</p></div></header>
+   <section class="panel"><form id="journalForm"><div class="form-grid">
+    <div class="field"><label>نماد</label><input name="symbol" required></div><div class="field"><label>نوع یادداشت</label><select name="kind"><option>پیش از معامله</option><option>پس از معامله</option><option>مشاهده بازار</option><option>درس‌آموخته</option></select></div>
+    <div class="field"><label>وضعیت روانی</label><select name="mood"><option>آرام</option><option>مطمئن</option><option>مردد</option><option>مضطرب</option><option>هیجانی</option></select></div><div class="field"><label>نتیجه / وضعیت</label><select name="result"><option>در حال بررسی</option><option>موفق</option><option>ناموفق</option><option>بدون معامله</option></select></div>
+    <div class="field full"><label>فرضیه و دلیل تصمیم</label><textarea name="thesis" required></textarea></div><div class="field full"><label>ریسک‌ها و نکات قابل یادگیری</label><textarea name="lesson"></textarea></div>
+   </div><div class="form-actions"><button class="btn primary">ثبت یادداشت</button></div></form></section>
+   <section class="panel" style="margin-top:13px"><div class="panel-title"><h2>یادداشت‌های ژورنال</h2></div><div id="journalList"></div></section>
+  </section>
+
+  <section class="page" id="page-education">
+   <header class="page-head"><div><div class="eyebrow">یادگیری و توسعه دانش</div><h1>آموزش بورس</h1><p>مسیرهای پیشنهادی برای یادگیری منظم بازار سرمایه.</p></div></header>
+   <div class="cards-3">
+    <article class="lesson"><small>مسیر ۰۱ · مبانی</small><b>آشنایی با بازار سرمایه</b><p>ساختار بورس و فرابورس، انواع اوراق بهادار، صندوق‌ها، شاخص‌ها و سازوکار معاملات.</p></article>
+    <article class="lesson"><small>مسیر ۰۲ · تحلیل</small><b>اصول تحلیل بنیادی</b><p>صورت‌های مالی، درآمد و سودآوری، جریان نقد، ارزش‌گذاری و بررسی صنعت.</p></article>
+    <article class="lesson"><small>مسیر ۰۳ · تحلیل</small><b>اصول تحلیل تکنیکال</b><p>روند، حمایت و مقاومت، حجم، ساختار قیمت و مدیریت خطای تحلیل.</p></article>
+    <article class="lesson"><small>مسیر ۰۴ · معامله‌گری</small><b>مدیریت سرمایه و ریسک</b><p>اندازه موقعیت، حد زیان، نسبت ریسک به بازده و کنترل افت سرمایه.</p></article>
+    <article class="lesson"><small>مسیر ۰۵ · رفتار</small><b>روان‌شناسی معامله‌گری</b><p>سوگیری‌های شناختی، ترس از جاماندن، زیان‌گریزی و انضباط معاملاتی.</p></article>
+    <article class="lesson"><small>مسیر ۰۶ · تمرین</small><b>ساخت و ارزیابی استراتژی</b><p>تعریف قواعد، ثبت معاملات آزمایشی، بررسی نتایج و اصلاح تدریجی روش.</p></article>
+   </div>
+   <section class="panel" style="margin-top:13px"><h2 style="font-size:13px;margin:0 0 8px">اصل مهم یادگیری</h2><p class="muted">هیچ روش تحلیلی به‌تنهایی نتیجه را تضمین نمی‌کند. هر تصمیم باید فرضیه روشن، شواهد قابل بررسی، حد ریسک و برنامه بازبینی داشته باشد.</p></section>
+  </section>
+
+  <section class="page" id="page-reports">
+   <header class="page-head"><div><div class="eyebrow">ارزیابی و پایش</div><h1>گزارش‌ها و ارزیابی</h1><p>خلاصه عملکرد ثبت‌شده در فضای محلی شما؛ اعداد از داده‌های خودتان محاسبه می‌شوند.</p></div><button class="btn" id="exportBtn">خروجی پشتیبان</button></header>
+   <div class="stats"><div class="stat"><div class="stat-label">تعداد معاملات</div><div class="stat-value" id="report-trades">۰</div></div><div class="stat"><div class="stat-label">تعداد تحلیل‌ها</div><div class="stat-value" id="report-analysis">۰</div></div><div class="stat"><div class="stat-label">تعداد دارایی‌ها</div><div class="stat-value" id="report-assets">۰</div></div><div class="stat"><div class="stat-label">یادداشت‌های ژورنال</div><div class="stat-value" id="report-journal">۰</div></div></div>
+   <section class="panel"><div class="panel-title"><h2>نمای کلی فعالیت</h2></div><div id="reportSummary" class="empty">با ثبت اطلاعات، گزارش خلاصه فعالیت شما در این بخش نمایش داده می‌شود.</div></section>
+  </section>
+
+  <section class="page" id="page-settings">
+   <header class="page-head"><div><div class="eyebrow">تنظیمات شخصی</div><h1>تنظیمات و نگهداری اطلاعات</h1><p>مدیریت داده‌های ذخیره‌شده در مرورگر فعلی.</p></div></header>
+   <div class="split"><section class="panel"><h2 style="font-size:13px;margin:0 0 10px">پشتیبان‌گیری و بازیابی</h2><p class="muted">برای نگهداری یا انتقال اطلاعات، از داده‌های خود فایل پشتیبان بگیرید و بعداً آن را در همین بخش بازیابی کنید.</p><div class="btn-row" style="margin-top:13px"><button class="btn primary" id="backupBtn">دریافت فایل پشتیبان</button><label class="btn" for="restoreFile">بازیابی فایل</label><input id="restoreFile" type="file" accept="application/json" hidden></div></section>
+   <section class="panel"><h2 style="font-size:13px;margin:0 0 10px">پاک‌سازی فضای کاری</h2><p class="muted">پاک‌سازی، تمام دیده‌بان، تحلیل‌ها، حساب‌ها، معاملات، پرتفوی و ژورنال ذخیره‌شده در این مرورگر را حذف می‌کند.</p><button class="btn danger" id="clearBtn" style="margin-top:13px">حذف تمام اطلاعات محلی</button></section></div>
+   <section class="panel" style="margin-top:13px"><h2 style="font-size:13px;margin:0 0 8px">درباره نسخه فعلی</h2><p class="muted">این نسخه برای طراحی و تکمیل تجربه کاربری به‌صورت مستقل از پایگاه داده ساخته شده است. اطلاعات در حافظه محلی مرورگر (Local Storage) می‌ماند؛ با پاک‌کردن داده‌های مرورگر ممکن است از بین برود. پیش از تغییر دستگاه یا مرورگر، فایل پشتیبان بگیرید.</p></section>
+  </section>
+ </div>
+</main>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+(()=>{'use strict';
+const KEY='boursyar.workspace.v1';
+const emptyState={watch:[],analysis:[],accounts:[],trades:[],portfolio:[],journal:[]};
+let state=load();
+const titles={home:'میزکار بورس‌یار',market:'بازار و دیده‌بان',analysis:'تحلیل و تصمیم‌یار',simulator:'شبیه‌ساز معاملات',portfolio:'مدیریت پرتفوی',trades:'دفتر معاملات',journal:'ژورنال معاملاتی',education:'آموزش بورس',reports:'گزارش‌ها و ارزیابی',settings:'تنظیمات شخصی'};
+const fa=n=>Number(n||0).toLocaleString('fa-IR');
+const money=n=>fa(Math.round(Number(n)||0))+' ریال';
+const date=()=>new Intl.DateTimeFormat('fa-IR',{dateStyle:'short',timeStyle:'short'}).format(new Date());
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY)||'{}');return {...emptyState,...x}}catch{return structuredClone(emptyState)}}
+function save(){localStorage.setItem(KEY,JSON.stringify(state));renderAll()}
+function toast(s){const el=document.getElementById('toast');el.textContent=s;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2300)}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function empty(msg,sub=''){return '<div class="empty"><b>'+esc(msg)+'</b>'+esc(sub)+'</div>'}
+function table(headers,rows){if(!rows.length)return empty('هنوز اطلاعاتی ثبت نشده است','برای شروع از فرم بالای همین صفحه استفاده کنید.');return '<div class="table-wrap"><table><thead><tr>'+headers.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table></div>'}
+function go(page){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id==='page-'+page));document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===page));document.getElementById('topTitle').textContent=titles[page]||titles.home;document.getElementById('sidebar').classList.remove('open');history.replaceState(null,'','#'+page)}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
+document.getElementById('menuToggle').addEventListener('click',()=>document.getElementById('sidebar').classList.toggle('open'));
+function renderHome(){
+ document.getElementById('stat-watch').textContent=fa(state.watch.length);document.getElementById('stat-analysis').textContent=fa(state.analysis.length);document.getElementById('stat-assets').textContent=fa(state.portfolio.length);document.getElementById('stat-journal').textContent=fa(state.journal.length);
+ const acts=[...state.journal.map(x=>({kind:'یادداشت ژورنال',symbol:x.symbol,at:x.at})),...state.analysis.map(x=>({kind:'تحلیل جدید',symbol:x.symbol,at:x.at})),...state.watch.map(x=>({kind:'افزودن به دیده‌بان',symbol:x.symbol,at:x.at}))].sort((a,b)=>b.at-a.at).slice(0,5);
+ document.getElementById('recentActivities').innerHTML=acts.length?'<div class="list">'+acts.map(x=>'<div class="list-row"><div><b>'+esc(x.kind)+' · '+esc(x.symbol)+'</b><small>'+esc(new Intl.DateTimeFormat('fa-IR',{dateStyle:'medium',timeStyle:'short'}).format(new Date(x.at)))+'</small></div><span class="badge">ثبت شد</span></div>').join('')+'</div>':empty('هنوز فعالیتی ثبت نشده است','با ثبت اولین تحلیل، نماد یا یادداشت، سوابق شما اینجا نمایش داده می‌شود.');
+}
+function renderWatch(){document.getElementById('watch-total').textContent=fa(state.watch.length)+' نماد';const q=(document.getElementById('watchSearch').value||'').trim().toLowerCase();const rows=state.watch.filter(x=>(x.symbol+' '+x.name).toLowerCase().includes(q)).map(x=>'<tr><td><b>'+esc(x.symbol)+'</b></td><td>'+esc(x.name||'—')+'</td><td>'+esc(x.market)+'</td><td>'+(x.price?money(x.price):'—')+'</td><td>'+esc(new Date(x.at).toLocaleDateString('fa-IR'))+'</td><td><button class="btn small danger" data-delete="watch" data-id="'+x.id+'">حذف</button></td></tr>');document.getElementById('watchTable').innerHTML=table(['نماد','نام شرکت','بازار','قیمت مرجع','تاریخ ثبت','عملیات'],rows)}
+function renderAnalysis(){const q=(document.getElementById('analysisSearch').value||'').toLowerCase();const rows=state.analysis.filter(x=>x.symbol.toLowerCase().includes(q)).map(x=>'<tr><td><b>'+esc(x.symbol)+'</b></td><td>'+esc(x.type)+'</td><td>'+esc(x.decision)+'</td><td>'+esc(x.horizon)+'</td><td>'+esc(x.reference?money(x.reference):'—')+'</td><td>'+esc(new Date(x.at).toLocaleDateString('fa-IR'))+'</td><td><button class="btn small danger" data-delete="analysis" data-id="'+x.id+'">حذف</button></td></tr>');document.getElementById('analysisTable').innerHTML=table(['نماد','نوع','تصمیم','افق','قیمت مرجع','تاریخ','عملیات'],rows)}
+function renderAccounts(){const sel=document.getElementById('tradeAccount'),current=sel.value;sel.innerHTML=state.accounts.map(a=>'<option value="'+a.id+'">'+esc(a.name)+'</option>').join('');if(current&&state.accounts.some(a=>a.id===current))sel.value=current;document.getElementById('accountsList').innerHTML=state.accounts.length?'<div class="list">'+state.accounts.map(a=>'<div class="list-row"><div><b>'+esc(a.name)+'</b><small>سرمایه اولیه: '+money(a.initial)+'</small></div><span class="badge">مانده '+money(a.cash)+'</span></div>').join('')+'</div>':empty('هنوز حساب مجازی ایجاد نشده است','برای شروع، یک حساب آزمایشی بسازید.');renderAccountDetail()}
+function renderAccountDetail(){const a=state.accounts.find(x=>x.id===document.getElementById('tradeAccount').value)||state.accounts[0];const el=document.getElementById('accountDetail');if(!a){el.innerHTML=empty('حسابی انتخاب نشده است');return}const holdings={};state.trades.filter(t=>t.account===a.id).forEach(t=>holdings[t.symbol]=(holdings[t.symbol]||0)+(t.side==='buy'?1:-1)*t.qty);el.innerHTML='<div class="stats" style="margin:0 0 12px"><div class="stat"><div class="stat-label">مانده نقدی</div><div class="stat-value" style="font-size:17px">'+money(a.cash)+'</div></div><div class="stat"><div class="stat-label">معاملات ثبت‌شده</div><div class="stat-value" style="font-size:17px">'+fa(state.trades.filter(t=>t.account===a.id).length)+'</div></div></div><div class="list">'+Object.entries(holdings).filter(([,v])=>v>0).map(([s,v])=>'<div class="list-row"><b>'+esc(s)+'</b><span>'+fa(v)+' واحد</span></div>').join('')+'</div>'}
+function renderPortfolio(){document.getElementById('portfolio-total').textContent=fa(state.portfolio.length)+' دارایی';const rows=state.portfolio.map(x=>'<tr><td><b>'+esc(x.symbol)+'</b></td><td>'+esc(x.name||'—')+'</td><td>'+fa(x.qty)+'</td><td>'+money(x.cost)+'</td><td>'+money(x.qty*x.cost)+'</td><td><button class="btn small danger" data-delete="portfolio" data-id="'+x.id+'">حذف</button></td></tr>');document.getElementById('portfolioTable').innerHTML=table(['نماد','نام شرکت','تعداد','بهای واحد','بهای تمام‌شده','عملیات'],rows)}
+function renderTrades(){document.getElementById('trades-total').textContent=fa(state.trades.length)+' معامله';const rows=[...state.trades].reverse().map(t=>'<tr><td>'+esc(new Date(t.at).toLocaleString('fa-IR'))+'</td><td><b>'+esc(t.symbol)+'</b></td><td><span class="badge '+(t.side==='buy'?'':'red')+'">'+(t.side==='buy'?'خرید':'فروش')+'</span></td><td>'+fa(t.qty)+'</td><td>'+money(t.price)+'</td><td>'+money(t.qty*t.price+t.fee)+'</td><td>'+esc(state.accounts.find(a=>a.id===t.account)?.name||'—')+'</td></tr>');document.getElementById('tradesTable').innerHTML=table(['تاریخ','نماد','نوع','تعداد','قیمت واحد','مبلغ با کارمزد','حساب'],rows)}
+function renderJournal(){document.getElementById('journalList').innerHTML=state.journal.length?'<div class="list">'+[...state.journal].reverse().map(x=>'<div class="list-row"><div><b>'+esc(x.symbol)+' · '+esc(x.kind)+'</b><small>'+esc(x.thesis)+'<br>'+esc(x.atLabel)+' · '+esc(x.mood)+' · '+esc(x.result)+'</small>'+(x.lesson?'<small>نکته: '+esc(x.lesson)+'</small>':'')+'</div><button class="btn small danger" data-delete="journal" data-id="'+x.id+'">حذف</button></div>').join('')+'</div>':empty('ژورنال شما هنوز خالی است','یادداشت‌های معاملاتی را برای مرور و یادگیری ثبت کنید.')}
+function renderReports(){document.getElementById('report-trades').textContent=fa(state.trades.length);document.getElementById('report-analysis').textContent=fa(state.analysis.length);document.getElementById('report-assets').textContent=fa(state.portfolio.length);document.getElementById('report-journal').textContent=fa(state.journal.length);document.getElementById('reportSummary').innerHTML=state.trades.length||state.analysis.length||state.portfolio.length||state.journal.length?'<div class="list">'+[['نمادهای دیده‌بان',state.watch.length],['حساب‌های مجازی',state.accounts.length],['معاملات آزمایشی',state.trades.length],['تحلیل‌های ثبت‌شده',state.analysis.length],['دارایی‌های پرتفوی',state.portfolio.length],['یادداشت‌های ژورنال',state.journal.length]].map(([k,v])=>'<div class="list-row"><b>'+k+'</b><span>'+fa(v)+'</span></div>').join('')+'</div>':empty('هنوز داده‌ای برای گزارش وجود ندارد','با استفاده از بخش‌های مختلف، گزارش فعالیت شما به‌روز می‌شود.')}
+function renderAll(){renderHome();renderWatch();renderAnalysis();renderAccounts();renderPortfolio();renderTrades();renderJournal();renderReports()}
+function formData(form){return Object.fromEntries(new FormData(form).entries())}
+document.getElementById('watchForm').addEventListener('submit',e=>{e.preventDefault();const d=formData(e.currentTarget);if(state.watch.some(x=>x.symbol.toLowerCase()===d.symbol.trim().toLowerCase()))return toast('این نماد قبلاً ثبت شده است');state.watch.unshift({id:id(),symbol:d.symbol.trim().toUpperCase(),name:d.name.trim(),market:d.market,price:Number(d.price)||0,at:Date.now()});e.currentTarget.reset();save();toast('نماد به دیده‌بان اضافه شد')});
+document.getElementById('analysisForm').addEventListener('submit',e=>{e.preventDefault();const d=formData(e.currentTarget);state.analysis.unshift({id:id(),...d,reference:Number(d.reference)||0,target:Number(d.target)||0,at:Date.now()});e.currentTarget.reset();save();toast('تحلیل با موفقیت ثبت شد')});
+document.getElementById('accountForm').addEventListener('submit',e=>{e.preventDefault();const d=formData(e.currentTarget),cash=Number(d.cash);if(!(cash>0))return toast('مبلغ سرمایه اولیه معتبر نیست');state.accounts.push({id:id(),name:d.name.trim(),initial:cash,cash});e.currentTarget.reset();save();toast('حساب مجازی ایجاد شد')});
+document.getElementById('tradeAccount').addEventListener('change',renderAccountDetail);
+document.getElementById('tradeForm').addEventListener('submit',e=>{e.preventDefault();const d=formData(e.currentTarget),a=state.accounts.find(x=>x.id===d.account),qty=Number(d.qty),price=Number(d.price),fee=Number(d.fee)||0;if(!a)return toast('ابتدا یک حساب مجازی ایجاد کنید');if(!(qty>0&&price>0&&fee>=0))return toast('اطلاعات معامله معتبر نیست');const total=qty*price+(d.side==='buy'?fee:-fee);if(d.side==='buy'&&a.cash<total)return toast('مانده نقدی حساب کافی نیست');const held=state.trades.filter(t=>t.account===a.id&&t.symbol.toLowerCase()===d.symbol.trim().toLowerCase()).reduce((s,t)=>s+(t.side==='buy'?t.qty:-t.qty),0);if(d.side==='sell'&&held<qty)return toast('تعداد قابل فروش در حساب کافی نیست');a.cash+=d.side==='buy'?-total:qty*price-fee;state.trades.push({id:id(),account:a.id,symbol:d.symbol.trim().toUpperCase(),side:d.side,qty,price,fee,note:d.note,at:Date.now()});e.currentTarget.reset();save();toast('معامله آزمایشی ثبت شد')});
+document.getElementById('portfolioForm').addEventListener('submit',e=>{e.preventDefault();const d=formData(e.currentTarget),symbol=d.symbol.trim().toUpperCase(),old=state.portfolio.find(x=>x.symbol===symbol),qty=Number(d.qty),cost=Number(d.cost);if(!(qty>0&&cost>0))return toast('تعداد و بهای تمام‌شده باید معتبر باشند');if(old){old.qty=qty;old.cost=cost;old.name=d.name.trim()}else state.portfolio.push({id:id(),symbol,name:d.name.trim(),qty,cost});e.currentTarget.reset();save();toast('اطلاعات پرتفوی ذخیره شد')});
+document.getElementById('journalForm').addEventListener('submit',e=>{e.preventDefault();const d=formData(e.currentTarget);state.journal.push({id:id(),...d,at:Date.now(),atLabel:date()});e.currentTarget.reset();save();toast('یادداشت ژورنال ثبت شد')});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-delete]');if(!b)return;const type=b.dataset.delete;if(!confirm('این مورد حذف شود؟'))return;state[type]=state[type].filter(x=>x.id!==b.dataset.id);save();toast('مورد انتخاب‌شده حذف شد')});
+document.getElementById('watchSearch').addEventListener('input',renderWatch);document.getElementById('analysisSearch').addEventListener('input',renderAnalysis);
+function download(){const blob=new Blob([JSON.stringify({app:'boursyar',version:1,exportedAt:new Date().toISOString(),data:state},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='boursyar-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(url);toast('فایل پشتیبان آماده شد')}
+document.getElementById('backupBtn').addEventListener('click',download);document.getElementById('exportBtn').addEventListener('click',download);
+document.getElementById('restoreFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const x=JSON.parse(await f.text()),d=x.data;if(!d||!Array.isArray(d.watch)||!Array.isArray(d.analysis)||!Array.isArray(d.accounts)||!Array.isArray(d.trades)||!Array.isArray(d.portfolio)||!Array.isArray(d.journal))throw Error();if(!confirm('اطلاعات فعلی با محتوای فایل جایگزین شود؟'))return;state={...emptyState,...d};save();toast('بازیابی اطلاعات انجام شد')}catch{toast('فایل پشتیبان معتبر نیست')}finally{e.target.value=''}});
+document.getElementById('clearBtn').addEventListener('click',()=>{if(!confirm('تمام اطلاعات محلی بورس‌یار حذف شود؟ این عملیات قابل بازگشت نیست.'))return;state=structuredClone(emptyState);save();toast('فضای کاری پاک‌سازی شد')});
+const hash=location.hash.replace('#','');if(titles[hash])go(hash);renderAll();
+})();
+</script>
+</body></html>
