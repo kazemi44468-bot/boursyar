@@ -1,18 +1,16 @@
 <?php
-/** نمونه تنظیمات؛ اطلاعات واقعی را هرگز در مخزن یا مسیر عمومی وب قرار ندهید. */
+/** نمونه تنظیمات محلی؛ فایل واقعی هرگز نباید در Git یا مسیر عمومی قرار گیرد. */
 return [
- 'app_env' => 'production',
- 'app_url' => 'https://example.com',
- 'timezone' => 'UTC',
+ 'app_env' => 'local',
+ 'timezone' => 'Asia/Tehran',
  'session_name' => 'boursyar_session',
- 'session_secure' => true,
  'db' => [
-  'host' => 'localhost',
+  'host' => '127.0.0.1',
   'port' => 3306,
-  'database' => 'CPANEL_DATABASE_NAME',
-  'username' => 'CPANEL_DATABASE_USER',
-  'password' => 'SET_OUTSIDE_GIT',
+  'database' => 'boursyar_local',
+  'username' => 'boursyar_local',
+  'password' => 'SET_LOCALLY_ONLY',
   'charset' => 'utf8mb4',
  ],
- 'backup_dir' => '/home/CPANEL_USER/boursyar-private/backups',
+ 'backup_dir' => '../boursyar-private/backups',
 ];
