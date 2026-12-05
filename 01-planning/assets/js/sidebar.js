@@ -1,20 +1,53 @@
 (function(){'use strict';
-var body=document.body;if(!body||body.dataset.sidebarReady==='true')return;
-body.dataset.sidebarReady='true';body.classList.add('sp-layout','menu-body-expanded');
+var body=document.body;
+if(!body||body.dataset.sidebarReady==='true')return;
+body.dataset.sidebarReady='true';
+body.classList.add('sp-layout','menu-body-expanded');
 var root=new URL('../../../',document.currentScript.src);
-var d='01-planning/01-reference-plans/',master=d+'comprehensive-stock-market-plan.html',access=d+'governance-access.html',matrix=d+'integration-matrix.html';
-function I(label,href,page,hash,children){return {label:label,href:href||'',page:page||'',hash:hash||'',children:children||[]};}
-var domains=[I('فهرست دوازده حوزه',master+'#domains','master-plan','#domains'),I('۰۱ · آموزش و توانمندسازی',master+'#domain-01','master-plan','#domain-01'),I('۰۲ · دانش و پژوهش',master+'#domain-02','master-plan','#domain-02'),I('۰۳ · اطلاعات و داده',master+'#domain-03','master-plan','#domain-03'),I('۰۴ · تحلیل و تصمیم‌سازی',master+'#domain-04','master-plan','#domain-04'),I('۰۵ · ابزارها و فناوری',master+'#domain-05','master-plan','#domain-05'),I('۰۶ · هوش مصنوعی و دستیارها',master+'#domain-06','master-plan','#domain-06'),I('۰۷ · سرمایه‌گذاری و مدیریت دارایی',master+'#domain-07','master-plan','#domain-07'),I('۰۸ · معاملات و شبیه‌سازی',master+'#domain-08','master-plan','#domain-08'),I('۰۹ · خدمات و پشتیبانی',master+'#domain-09','master-plan','#domain-09'),I('۱۰ · رسانه و ارتباطات',master+'#domain-10','master-plan','#domain-10'),I('۱۱ · کسب‌وکار و تجاری‌سازی',master+'#domain-11','master-plan','#domain-11'),I('۱۲ · حکمرانی و راهبری',master+'#domain-12','master-plan','#domain-12')];
-var nav=[I('صفحه اصلی','index.html','home'),I('طرح جامع بورسی','','','',[I('طرح جامع بورسی؛ سند مادر',master,'master-plan'),I('چشم‌انداز و دامنه اکوسیستم',master+'#vision','master-plan','#vision'),I('حوزه‌های تخصصی','','','',domains),I('قابلیت‌ها و زیرساخت‌های مشترک',master+'#horizontal','master-plan','#horizontal'),I('محصولات و سامانه‌ها',master+'#products','master-plan','#products'),I('ماتریس یکپارچگی',matrix,'integration-matrix'),I('معماری کلان اکوسیستم',master+'#architecture','master-plan','#architecture'),I('نظام داده و اعتبار اطلاعات',master+'#data','master-plan','#data'),I('مدل کسب‌وکار و تجاری‌سازی',master+'#business','master-plan','#business'),I('نقشه راه و شاخص‌ها',master+'#roadmap','master-plan','#roadmap')]),I('محصول محوری؛ بورس‌یار','','','',[I('طرح محصول بورس‌یار',d+'boursyar-tarh.html','stock-market-yar'),I('معماری سکوی بورس‌یار',d+'boursyar-platform-blueprint.html','platform-blueprint'),I('دستیار هوشمند بورسی',d+'boursyar-ai-assistant.html','ai-assistant')]),I('حکمرانی و راهبری','','','',[I('نظام راهبری و دسترسی',access,'governance-access'),I('ساختار ناوبری یکپارچه',access+'#menu','governance-access','#menu'),I('مدل مالکیت و پاسخ‌گویی',access+'#ownership','governance-access','#ownership'),I('نقش‌ها و ماتریس مجوزها',access+'#permissions','governance-access','#permissions'),I('قواعد امنیت و انطباق',access+'#rules','governance-access','#rules'),I('چرخه تصویب و انتشار',access+'#workflow','governance-access','#workflow')]),I('اسناد و مطالعات مرجع','','','',[I('طرح مرجع پیشین بازار سرمایه',d+'stock-market-tarh.html','stock-market-plan')])];
-var current=body.getAttribute('data-sidebar-page')||'home',hash=location.hash||'';
-function hashMatch(x){return (x.page===current&&x.hash===hash)||(x.children||[]).some(hashMatch);}
-var hasPageHash=nav.some(hashMatch);
-function active(x){return x.page===current&&(x.hash?x.hash===hash:!hasPageHash);}
-function hasActive(x){return active(x)||(x.children||[]).some(hasActive);}
-function render(list,depth){return list.map(function(x){var child=x.children&&x.children.length,selected=active(x),branch=hasActive(x);if(child){return '<div class="sp-group'+(branch?' is-current':'')+'"><div class="sp-item-wrap"><button class="'+(depth?'sp-subitem':'sp-item')+'" type="button" data-branch-toggle aria-expanded="'+(branch?'true':'false')+'"><span class="sp-label">'+x.label+'</span></button></div><div class="sp-sub'+(branch?' is-open':'')+'">'+render(x.children,depth+1)+'</div></div>';}return '<div class="sp-group"><div class="sp-item-wrap"><a class="'+(depth?'sp-subitem':'sp-item')+(selected?' active':'')+'" href="'+new URL(x.href,root).href+'"'+(selected?' aria-current="page"':'')+'><span class="sp-label">'+x.label+'</span></a></div></div>';}).join('');}
-var aside=document.createElement('aside');aside.className='sp-sidebar';aside.setAttribute('aria-label','منوی یکپارچه طرح جامع بورسی');aside.innerHTML='<div class="sp-brand"><span class="sp-mark">ب</span><div class="sp-brand-text"><strong>طرح جامع بورسی</strong><small>نظام جامع بازار سرمایه</small></div></div><nav class="sp-nav" aria-label="صفحات و حوزه‌های طرح">'+render(nav,0)+'</nav>';body.prepend(aside);
+function page(label,path,key,children){return {label:label,path:path||'',key:key||'',children:children||[]};}
+var nav=[
+ page('صفحه اصلی','index.html','home'),
+ page('طرح جامع بورسی','', '',[
+  page('طرح جامع بورسی؛ سند مادر','01-planning/01-reference-plans/comprehensive-stock-market-plan.html','master-plan')
+ ]),
+ page('محصول محوری؛ بورس‌یار','', '',[
+  page('طرح محصول بورس‌یار','01-planning/01-reference-plans/boursyar-tarh.html','stock-market-yar'),
+  page('معماری سکوی بورس‌یار','01-planning/01-reference-plans/boursyar-platform-blueprint.html','platform-blueprint'),
+  page('دستیار هوشمند بورسی','01-planning/01-reference-plans/boursyar-ai-assistant.html','ai-assistant')
+ ]),
+ page('حکمرانی و راهبری','', '',[
+  page('نظام راهبری و دسترسی','01-planning/01-reference-plans/governance-access.html','governance-access'),
+  page('ماتریس یکپارچگی','01-planning/01-reference-plans/integration-matrix.html','integration-matrix')
+ ]),
+ page('اسناد و مطالعات مرجع','', '',[
+  page('طرح مرجع پیشین بازار سرمایه','01-planning/01-reference-plans/stock-market-tarh.html','stock-market-plan')
+ ])
+];
+var current=body.getAttribute('data-sidebar-page')||'home';
+function active(x){return !!x.key&&x.key===current;}
+function branchActive(x){return active(x)||(x.children||[]).some(branchActive);}
+function render(items,depth){return items.map(function(x){
+ var children=x.children&&x.children.length,selected=active(x),branch=branchActive(x);
+ if(children)return '<div class="sp-group'+(branch?' is-current':'')+'"><div class="sp-item-wrap"><button class="'+(depth?'sp-subitem':'sp-item')+'" type="button" data-branch-toggle aria-expanded="'+(branch?'true':'false')+'"><span class="sp-label">'+x.label+'</span></button></div><div class="sp-sub'+(branch?' is-open':'')+'">'+render(x.children,depth+1)+'</div></div>';
+ return '<div class="sp-group"><div class="sp-item-wrap"><a class="'+(depth?'sp-subitem':'sp-item')+(selected?' active':'')+'" href="'+new URL(x.path,root).href+'"'+(selected?' aria-current="page"':'')+'><span class="sp-label">'+x.label+'</span></a></div></div>';
+ }).join('');}
+var aside=document.createElement('aside');
+aside.className='sp-sidebar';
+aside.setAttribute('aria-label','منوی صفحات بورس‌یار');
+aside.innerHTML='<div class="sp-brand"><span class="sp-mark">ب</span><div class="sp-brand-text"><strong>بورس‌یار</strong><small>طرح جامع و محصولات بازار سرمایه</small></div></div><nav class="sp-nav" aria-label="صفحات اصلی و اسناد">'+render(nav,0)+'</nav>';
+body.prepend(aside);
 aside.querySelectorAll('[data-branch-toggle]').forEach(function(btn){btn.addEventListener('click',function(){var sub=btn.closest('.sp-group').querySelector(':scope > .sp-sub');var open=sub.classList.toggle('is-open');btn.setAttribute('aria-expanded',String(open));});});
-
-var back=document.createElement('button');back.type='button';back.className='sp-back-top';back.setAttribute('aria-label','بازگشت به بالای صفحه');back.textContent='↑';body.appendChild(back);function updateBack(){back.classList.toggle('is-visible',window.scrollY>240);}back.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});window.addEventListener('scroll',updateBack,{passive:true});updateBack();
-if(window.innerWidth<=850){aside.classList.add('menu-collapsed');body.classList.add('menu-body-collapsed');var mobile=document.createElement('button');mobile.type='button';mobile.className='sp-mobile-btn';mobile.textContent='فهرست';mobile.setAttribute('aria-label','باز کردن منوی صفحات');mobile.setAttribute('aria-expanded','false');body.appendChild(mobile);var overlay=document.createElement('button');overlay.type='button';overlay.className='sp-overlay';overlay.setAttribute('aria-label','بستن منوی کناری');body.appendChild(overlay);function close(){aside.classList.remove('is-open');overlay.classList.remove('is-visible');mobile.setAttribute('aria-expanded','false');}mobile.addEventListener('click',function(){var open=!aside.classList.contains('is-open');aside.classList.toggle('is-open',open);overlay.classList.toggle('is-visible',open);mobile.setAttribute('aria-expanded',String(open));});overlay.addEventListener('click',close);aside.querySelectorAll('a').forEach(function(a){a.addEventListener('click',close);});}
+var back=document.createElement('button');back.type='button';back.className='sp-back-top';back.setAttribute('aria-label','بازگشت به بالای صفحه');back.textContent='↑';body.appendChild(back);
+function updateBack(){back.classList.toggle('is-visible',window.scrollY>240);}
+back.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+window.addEventListener('scroll',updateBack,{passive:true});updateBack();
+if(window.innerWidth<=850){
+ aside.classList.add('menu-collapsed');body.classList.add('menu-body-collapsed');
+ var mobile=document.createElement('button');mobile.type='button';mobile.className='sp-mobile-btn';mobile.textContent='فهرست';mobile.setAttribute('aria-label','باز کردن منوی صفحات');mobile.setAttribute('aria-expanded','false');body.appendChild(mobile);
+ var overlay=document.createElement('button');overlay.type='button';overlay.className='sp-overlay';overlay.setAttribute('aria-label','بستن منوی کناری');body.appendChild(overlay);
+ function close(){aside.classList.remove('is-open');overlay.classList.remove('is-visible');mobile.setAttribute('aria-expanded','false');}
+ mobile.addEventListener('click',function(){var open=!aside.classList.contains('is-open');aside.classList.toggle('is-open',open);overlay.classList.toggle('is-visible',open);mobile.setAttribute('aria-expanded',String(open));});
+ overlay.addEventListener('click',close);
+ aside.querySelectorAll('a').forEach(function(a){a.addEventListener('click',close);});
+}
 })();
