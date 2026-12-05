@@ -48,7 +48,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$done) {
             if (!is_file($schemaFile)) throw new RuntimeException('فایل ساختار پایگاه داده در بسته نصب موجود نیست.');
             $schema = file_get_contents($schemaFile);
             if ($schema === false) throw new RuntimeException('خواندن ساختار پایگاه داده ناموفق بود.');
-            $schema = preg_replace('/^\\s*--.*$/m', '', $schema);
+            $schema = preg_replace('/^\s*--.*$/m', '', $schema);
             $statements = array_filter(array_map('trim', explode(';', (string)$schema)));
             foreach ($statements as $statement) $pdo->exec($statement);
 
@@ -64,7 +64,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$done) {
                 'db' => ['host' => $dbHost, 'port' => 3306, 'database' => $dbName, 'username' => $dbUser, 'password' => $dbPass, 'charset' => 'utf8mb4'],
                 'market' => ['provider' => 'tsetmc_public_api', 'base_url' => 'https://cdn.tsetmc.com/api', 'timeout' => 12],
             ];
-            $payload = "<?php\\n// Private production configuration. Keep this file outside public_html.\\nreturn " . var_export($config, true) . ";\\n";
+            $payload = "<?php\n// Private production configuration. Keep this file outside public_html.\nreturn " . var_export($config, true) . ";\n";
             $tmp = $configFile . '.tmp';
             if (file_put_contents($tmp, $payload, LOCK_EX) === false) throw new RuntimeException('ذخیره تنظیمات خصوصی ناموفق بود.');
             @chmod($tmp, 0600);
